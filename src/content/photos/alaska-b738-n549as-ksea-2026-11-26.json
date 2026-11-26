@@ -1,0 +1,33 @@
+{
+  "aircraft": "Boeing 737-800",
+  "typeCode": "B738",
+  "operator": "Alaska Airlines",
+  "registration": "N549AS",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-26T14:31:02",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-b738-n549as-ksea-2026-11-26.jpg",
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoYABAAPu1iqk4ppaQiMAgBMB2JYwCw/f/gPH9hfI2M9gZyAAD+wwM1QQmTrChDd/mZ4xKnFLjMxlhOlC0CqBHUuOzCwQPXCIQY+J2dXa07buXY8JrP9m/v/ayHsFolr3nQJDhtO9uO0xhaNUIEbgNTqEh9wL2AAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 400,
+    "aperture": 8,
+    "shutter": "1/1600",
+    "iso": 800,
+    "rawDate": "2026:11:26 14:31:02"
+  },
+  "source": {
+    "file": "Alaska_B738_N549AS_KSEA_2026-11-26_2.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 15440294,
+    "originalLongEdge": 5868
+  }
+}
