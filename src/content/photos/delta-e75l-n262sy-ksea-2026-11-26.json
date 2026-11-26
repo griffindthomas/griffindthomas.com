@@ -1,0 +1,33 @@
+{
+  "aircraft": "Embraer E175",
+  "typeCode": "E75L",
+  "operator": "Delta",
+  "registration": "N262SY",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-26T15:39:21",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-e75l-n262sy-ksea-2026-11-26.jpg",
+  "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQC7G1/2gADESgdAt+5kwM4IAP7n4qQYBTuMF/DeOX08S7yG2CUv2MZ/Im2NROu630Bz64kBv3JlwK4FbANx8Fv+vrXt3E4PDzqo71pJKQCJYR8cySE0ksbeZWIK4zYAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 800,
+    "rawDate": "2026:11:26 15:39:21"
+  },
+  "source": {
+    "file": "Delta_E75L_N262SY_KSEA_2026-11-26.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 19186378,
+    "originalLongEdge": 6567
+  }
+}

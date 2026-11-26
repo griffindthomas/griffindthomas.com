@@ -1,0 +1,33 @@
+{
+  "aircraft": "Boeing 787-9",
+  "typeCode": "B789",
+  "operator": "Alaska Airlines",
+  "registration": "N783HA",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-26T15:41:02",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-b789-n783ha-ksea-2026-11-26.jpg",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYABAAPu1krU6ppaSiMAgBMB2JQBYdhDrwuOQvwmE9TSwAAP7qeYlcmNEP4zaTjbJ4hxB/lAtFAECD3xTMwOEJ8n2hDcYmbsBri+zZO7xGVhBo5j2ciLqLdqeJurBZr+SuJpn7DSdraAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 300,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 1000,
+    "rawDate": "2026:11:26 15:41:02"
+  },
+  "source": {
+    "file": "Alaska_B789_N783HA_KSEA_2026-11-26.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 16326481,
+    "originalLongEdge": 6174
+  }
+}
