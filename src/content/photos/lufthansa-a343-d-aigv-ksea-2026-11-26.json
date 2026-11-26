@@ -1,0 +1,33 @@
+{
+  "aircraft": "Airbus A340-300",
+  "typeCode": "A343",
+  "operator": "Lufthansa",
+  "registration": "D-AIGV",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-26T15:25:36",
+  "timezone": "America/Los_Angeles",
+  "image": "./lufthansa-a343-d-aigv-ksea-2026-11-26.jpg",
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOja/7QDb/7H/AyKXhK4TER7oaIwAD+5x8Y3vHbgOE5MHgfKW4S8jZdyY4Ob9aztbARzZOQIWFdeTtEo2rCP9qkDrnC1ISqRBLGoOiEO4Fe/KexOa1AHuIHPGjtYsC1Wzo2+AA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 135,
+    "aperture": 8,
+    "shutter": "1/2000",
+    "iso": 1250,
+    "rawDate": "2026:11:26 15:25:36"
+  },
+  "source": {
+    "file": "Lufthansa_A343_D-AIGV_KSEA_2026-11-26.jpg",
+    "width": 2800,
+    "height": 1916,
+    "bytes": 18060931,
+    "originalLongEdge": 6568
+  }
+}

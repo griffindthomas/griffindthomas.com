@@ -1,9 +1,9 @@
 {
-  "aircraft": "",
-  "typeCode": "",
-  "operator": "",
-  "registration": "",
-  "airport": "",
+  "aircraft": "Boeing 737 MAX 8",
+  "typeCode": "B38M",
+  "operator": "Air Canada",
+  "registration": "C-FSOI",
+  "airport": "KPHX",
   "location": "",
   "caption": "",
   "tags": [],
@@ -11,7 +11,7 @@
   "order": 0,
   "draft": true,
   "shotAt": "2026-11-12T13:53:33",
-  "timezone": "America/Los_Angeles",
+  "timezone": "America/Phoenix",
   "image": "./aca38m-1.jpg",
   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JYwCdABcNMHcDMoQsp3bgAP5b7tGD2hP7C35FYt+W6iu6/csKxtni4fPYm/7dWj9vELSvyIPfZqRyBa87VqwCRdS0EMJ6uxeo5wGFHTb27XGZwUO3NGOoso5yEZbWiZ4rpsFcuBBdYCN955ptfpYo8paXsgCCXwAAAA==",
   "exif": {

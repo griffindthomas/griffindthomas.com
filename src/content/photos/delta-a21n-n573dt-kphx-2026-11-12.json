@@ -1,9 +1,9 @@
 {
   "aircraft": "Airbus A321neo",
   "typeCode": "A21N",
-  "operator": "Delta Airlines",
+  "operator": "Delta",
   "registration": "N573DT",
-  "airport": "",
+  "airport": "KPHX",
   "location": "",
   "caption": "",
   "tags": [],
@@ -11,7 +11,7 @@
   "order": 0,
   "draft": false,
   "shotAt": "2026-11-12T13:07:31",
-  "timezone": "America/Los_Angeles",
+  "timezone": "America/Phoenix",
   "image": "./delta-a21n-n573dt-kphx-2026-11-12.jpg",
   "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwDA3ywBR8CwZ2vf95sl24AA+o4AhfSlXbfelkduWilRGMuVhTglFwDLoiiLTrLP5Lxs/evcMR7xAZbtSELP+imkXLmw5zoz+38CWiaRULLigekk4XWdjeyxi0LoHuupiRS++kNQTkrmG3QAAA==",
   "exif": {

@@ -1,7 +1,7 @@
 {
   "aircraft": "Boeing 737-800",
   "typeCode": "B738",
-  "operator": "Westjet",
+  "operator": "WestJet",
   "registration": "C-GJLZ",
   "airport": "KPHX",
   "location": "",
@@ -11,7 +11,7 @@
   "order": 0,
   "draft": false,
   "shotAt": "2026-11-12T13:11:04",
-  "timezone": "America/Los_Angeles",
+  "timezone": "America/Phoenix",
   "image": "./westjet-b738-c-gjlz-kphx-2026-11-12.jpg",
   "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoYAA8APu1iqU2ppaOiMAgBMB2JZwC7ACEtNsYQGgSZpLEazAAA9dSewHjT3TN8TLpyEUR/SGXZ3an47gJBeDP0UV+wz9Svq3J+4yaVxffR9UnrMqbbf3/JtFBB1WCVxjhHZC/hgcqfqobVtM0PoxV+YlEcFIyTwSrMtD8vVpZ4LPSISwEdAA+oQV9a1xgA",
   "exif": {

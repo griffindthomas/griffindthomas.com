@@ -1,5 +1,5 @@
 {
-  "aircraft": "Boeing 737-900",
+  "aircraft": "Boeing 737-800",
   "typeCode": "B738",
   "operator": "American Airlines",
   "registration": "N965AN",
@@ -11,7 +11,7 @@
   "order": 0,
   "draft": false,
   "shotAt": "2026-11-12T13:02:41",
-  "timezone": "America/Los_Angeles",
+  "timezone": "America/Phoenix",
   "image": "./american-b738-n965an-kphx-2026-11-12.jpg",
   "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQCsBa0BR5PAOMorj2AA+jqyWZOoATrcm0GJvAYB6sudXCVtkT9aP22XUSkkdSXU2D6MdYZbwKgMPuYvgLxVNPakuZfJ0Zr/8kuVxgY7P580y2gKg6dtdlWojkAOeWlP1ZwgNI2W2IkAldz0FwAA",
   "exif": {
