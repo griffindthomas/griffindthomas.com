@@ -4401,5 +4401,28 @@
       ],
       "customBox": "0 -0.01 748.24 540.65"
     }
+  },
+  {
+    "id": "a340",
+    "codes": [
+      "A342",
+      "A343",
+      "A346"
+    ],
+    "name": "A340",
+    "drawn": "A340-200",
+    "span": 117.8,
+    "length": 129.5,
+    "shape": {
+      "family": "jet",
+      "sweep": 25,
+      "wingAt": 0.4,
+      "rootChord": 0.2,
+      "taper": 0.3,
+      "waist": 0.11,
+      "engines": 2,
+      "tip": "plain",
+      "fins": 1
+    }
   }
 ]
