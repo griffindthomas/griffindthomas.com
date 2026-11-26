@@ -1,0 +1,33 @@
+{
+  "aircraft": "Boeing 787-9",
+  "typeCode": "B789",
+  "operator": "Korean Air",
+  "registration": "HL8084",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-26T15:07:27",
+  "timezone": "America/Los_Angeles",
+  "image": "./korean-airlines-b789-hl8084-ksea-2026-11-26.jpg",
+  "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQAwCdASoYABAAPu1krU2ppaSiMAgBMB2JZgCdACHVykpyV80SAP7S48MzBLw6IG0yqoWPwpw5oNlCoyr7cq/Y6VM9T6fKDLypFaMOfzPiX57rBGrOjCr5zJYy9ScgNnregaU0JkTdvgAPN6wttUGe2+DgAi4A",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 281,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 640,
+    "rawDate": "2026:11:26 15:07:27"
+  },
+  "source": {
+    "file": "Korean-Airlines_B789_HL8084_KSEA_2026-11-26.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 15014627,
+    "originalLongEdge": 6215
+  }
+}

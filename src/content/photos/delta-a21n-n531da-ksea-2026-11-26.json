@@ -1,0 +1,33 @@
+{
+  "aircraft": "Airbus A321neo",
+  "typeCode": "A21N",
+  "operator": "Delta",
+  "registration": "N531DA",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-26T15:04:26",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-a21n-n531da-ksea-2026-11-26.jpg",
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoYABAAPu1krU2ppaSiMAgBMB2JYgCdMoMpJn/AeVzjbMBGmH0AAP7TFttqViWAf9JeS5vni4SFZegwWUaCGzx1WvVjdW52gmXecXWxK9WtXFUzJ8FVoPAd+78BpRI0Q8/cQJe6j/LbVix7rBD97CajGj80krcAAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 123,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 500,
+    "rawDate": "2026:11:26 15:04:26"
+  },
+  "source": {
+    "file": "Delta_A21N_N531DA_KSEA_2026-11-26.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 17510007,
+    "originalLongEdge": 6273
+  }
+}
