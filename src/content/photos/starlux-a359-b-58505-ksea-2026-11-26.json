@@ -1,0 +1,33 @@
+{
+  "aircraft": "Airbus A350-900",
+  "typeCode": "A359",
+  "operator": "Starlux",
+  "registration": "B-58505",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-26T15:50:36",
+  "timezone": "America/Los_Angeles",
+  "image": "./starlux-a359-b-58505-ksea-2026-11-26.jpg",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdMoADVX0Qtb2CU2P2OBh6zpAA/rA8HautNGsswe+I8xWPL7vuF+JdGAxI2jR4AtI0W0ohJNwPOcrm4KK1Fz9mcHhVjnXbCdWmOTGhp6dXUAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 400,
+    "aperture": 8,
+    "shutter": "1/2000",
+    "iso": 2000,
+    "rawDate": "2026:11:26 15:50:36"
+  },
+  "source": {
+    "file": "Starlux_A359_B-58505_KSEA_2026-11-26.jpg",
+    "width": 2800,
+    "height": 1866,
+    "bytes": 10893829,
+    "originalLongEdge": 5171
+  }
+}
