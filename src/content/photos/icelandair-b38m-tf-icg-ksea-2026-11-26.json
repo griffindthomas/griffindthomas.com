@@ -1,0 +1,33 @@
+{
+  "aircraft": "Boeing 737 MAX 8",
+  "typeCode": "B38M",
+  "operator": "IcelandAir",
+  "registration": "TF-ICG",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-26T15:59:07",
+  "timezone": "America/Los_Angeles",
+  "image": "./icelandair-b38m-tf-icg-ksea-2026-11-26.jpg",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JQBOgA9Gr1qBU5PtQiAAA/lRyjXOxfkSdBFdyG0SykQsx95rOG7gmafNDOk6nOgW4ur8HJQ5tqrx16LZ3rwyKwxmsyRkSLANHyW6GqpE5A60QAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 325,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 800,
+    "rawDate": "2026:11:26 15:59:07"
+  },
+  "source": {
+    "file": "Icelandair_B38M_TF-ICG_KSEA_2026-11-26.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 16889142,
+    "originalLongEdge": 6960
+  }
+}
