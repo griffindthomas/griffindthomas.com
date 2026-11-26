@@ -137,6 +137,24 @@
 
       .missing { border-left: 2px solid var(--signal); padding-left: 18px; margin-left: -20px; }
 
+      #undo {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        background: var(--sunk);
+        padding: 10px 14px;
+        margin: 0 0 20px;
+        font-size: 13px;
+      }
+      #undo[hidden] { display: none; }
+      #undo span { flex: 1; }
+      .card .remove {
+        margin-top: 10px;
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+      .card .remove:hover:not(:disabled) { border-color: #b00; color: #b00; }
+
       pre {
         font-family: var(--mono);
         font-size: 11px;
@@ -409,6 +427,13 @@
            ever see it. -->
       <pre id="log" hidden></pre>
 
+      <!-- The way back from a delete. Stays until the next delete or a reload,
+           so it is still there after a look at the gallery to check. -->
+      <div id="undo" hidden>
+        <span data-undo-text></span>
+        <button type="button" data-undo-go>Undo</button>
+      </div>
+
       <div id="panel-photos">
       <div id="drop">
         <p class="label" style="margin: 0 0 6px">Drop photos here</p>
@@ -595,6 +620,7 @@
               <div>${esc(p.source?.file ?? "")} &middot; ${p.source?.originalLongEdge ?? 0}px original</div>
               ${missing.length ? `<div class="gap">Needs: ${esc(missing.join(", "))}</div>` : ""}
             </div>
+            <button type="button" class="remove" data-remove-photo>Delete photo</button>
           </div>
 
           <div class="fields">
@@ -2561,6 +2587,87 @@
       }
 
       $("#import").addEventListener("click", () => runImport());
+
+      // --- delete a photo ----------------------------------------------------
+
+      let lastDeleted = null;
+
+      async function removePhoto(section) {
+        const slug = section.dataset.slug;
+        const reg = fieldOf(section, "registration").trim();
+        const what = [fieldOf(section, "operator").trim(), fieldOf(section, "aircraft").trim(), reg]
+          .filter(Boolean)
+          .join(" ");
+        if (
+          !confirm(
+            `Delete ${what || slug}?\n\n` +
+              `It comes off the site the next time you publish. Its copy in photos-inbox ` +
+              `is moved out too, so Import inbox will not bring it back.\n\n` +
+              `Nothing is erased: you can undo, and the files are kept in .cache/deleted-photos.`,
+          )
+        ) {
+          return;
+        }
+
+        // Anything still being typed on this card would otherwise be saved
+        // into a record that has just been moved away, and fail.
+        clearTimeout(saveTimers.get(section));
+        saveTimers.delete(section);
+
+        const button = $("[data-remove-photo]", section);
+        button.disabled = true;
+        const res = await fetch("/api/photo/delete", { method: "POST", body: JSON.stringify({ slug }) });
+        const body = await res.json();
+        if (!res.ok) {
+          button.disabled = false;
+          const status = $("[data-status]", section);
+          status.className = "status error";
+          status.textContent = body.error ?? "Delete failed";
+          return;
+        }
+
+        section.remove();
+        markDuplicates();
+        applyFind();
+        refreshStatus();
+
+        lastDeleted = body;
+        $("[data-undo-text]").textContent =
+          `Deleted ${what || slug}.` +
+          (body.inbox.length ? ` Moved ${body.inbox.join(", ")} out of the inbox.` : "");
+        $("#undo").hidden = false;
+
+        if (body.unsure?.length) {
+          showLog([
+            `Left in the inbox, because they could not be matched to this photo for certain:`,
+            ...body.unsure.map((f) => `  ${f}`),
+            `If one of them is this photo, Import inbox will bring it back. Remove it from photos-inbox by hand.`,
+          ]);
+        }
+      }
+
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest("#cards [data-remove-photo]");
+        if (button) removePhoto(button.closest(".card"));
+      });
+
+      $("[data-undo-go]").addEventListener("click", async () => {
+        if (!lastDeleted) return;
+        const res = await fetch("/api/photo/restore", {
+          method: "POST",
+          body: JSON.stringify({ id: lastDeleted.id }),
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          showLog([body.error ?? "Undo failed"]);
+          return;
+        }
+        const slug = body.slug;
+        lastDeleted = null;
+        $("#undo").hidden = true;
+        await load();
+        document.querySelector(`#cards .card[data-slug="${slug}"]`)?.scrollIntoView({ block: "center" });
+      });
 
       $("#publish").addEventListener("click", async () => {
         // Commit whatever is still being typed before asking what to call it.

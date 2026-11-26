@@ -364,15 +364,18 @@ export async function importOne(candidate, { force = false, library = LIBRARY, c
   const ex = full ?? {};
   const rawDate = raw?.DateTimeOriginal ?? raw?.CreateDate ?? '';
 
-  // A plugin file that has been imported before goes back to the record it
-  // became, whatever its name would resolve to now. Burst frames are named by
-  // copy number, and a copy number is only stable while the same set of
-  // files sits in the inbox; the record a file already became is stable.
-  // The capture time still has to agree, so a different photograph that
+  // A file that has been imported before goes back to the record it became,
+  // whatever its name would resolve to now. Two cases need this. Burst frames
+  // are named by copy number, which is only stable while the same set of
+  // files sits in the inbox. And resolveSlug only sees a clash while the
+  // record holding the plain name exists: delete img-0878 and the other
+  // IMG_0878.JPG would take the freed name as a blank duplicate of its own
+  // record. The capture time has to agree, so a different photograph that
   // reuses an old filename is never mistaken for it.
-  const before = candidate.plugin
-    ? ctx.bySource.get(candidate.file)?.find((r) => !r.rawDate || !rawDate || r.rawDate === String(rawDate))
-    : undefined;
+  const records = ctx.bySource.get(candidate.file) ?? [];
+  const before =
+    records.find((r) => r.rawDate && r.rawDate === String(rawDate)) ??
+    records.find((r) => !r.rawDate || !rawDate);
   const { slug, collidedWith } = before ? { slug: before.slug } : resolveSlug(candidate.base, rawDate, { library });
 
   const jpegName = `${slug}.jpg`;
@@ -642,6 +645,117 @@ export async function replaceImage({ slug, srcPath }) {
 
   fs.writeFileSync(jsonPath, `${JSON.stringify(updated, null, 2)}\n`);
   return { slug, entry: updated, inboxPath };
+}
+
+/** Where deleted photos go. Inside the repo's .cache, which git ignores. */
+export const TRASH = path.join(ROOT, '.cache', 'deleted-photos');
+
+const IMAGE = /\.(jpe?g|png|tiff?|webp)$/i;
+
+/**
+ * The inbox files that would import back into this record.
+ *
+ * Grouped the way pickBestCopies groups, and checked against the record's own
+ * capture time, because a filename alone is not proof: IMG_0878 in the inbox
+ * can be a different aeroplane from the img-0878 in the library, and a burst
+ * frame shares its name with its neighbours. If the record's own source file
+ * is still there, its capture instant settles which files are this photo.
+ * Without it, files from two different instants are left alone rather than
+ * guessed between.
+ */
+async function inboxCopiesOf(record, inbox) {
+  const sourceName = String(record?.source?.file ?? '');
+  if (!sourceName || !fs.existsSync(inbox)) return { files: [], unsure: [] };
+
+  const stem = pluginStem(sourceName);
+  const family = (f) =>
+    stem ? pluginStem(f)?.core === stem.core : !pluginStem(f) && baseOf(f) === baseOf(sourceName);
+  const want = String(record?.exif?.rawDate ?? '');
+
+  const found = [];
+  for (const f of fs.readdirSync(inbox)) {
+    if (!IMAGE.test(f) || !family(f)) continue;
+    const instant = await captureInstant(path.join(inbox, f));
+    if (want && instant && !instant.startsWith(`${want}.`)) continue; // a different photograph
+    found.push({ f, instant });
+  }
+
+  const own = found.find((x) => x.f === sourceName);
+  if (own) return { files: found.filter((x) => x.instant === own.instant).map((x) => x.f), unsure: [] };
+  if (new Set(found.map((x) => x.instant)).size > 1) return { files: [], unsure: found.map((x) => x.f) };
+  return { files: found.map((x) => x.f), unsure: [] };
+}
+
+/**
+ * Take one photo off the site, in a way that can be undone.
+ *
+ * Nothing is erased. The record, its image and its inbox copies move into a
+ * folder of their own under .cache/deleted-photos, and restorePhoto puts them
+ * back. The inbox copies have to go too: the import re-reads the whole inbox,
+ * so a deleted photo whose file was left there would be back on the next
+ * "Import inbox" with an empty record, and nothing would say why.
+ *
+ * Off the site means after Publish, like every other change in the studio.
+ * Until then git still has the photo, and so does its history after.
+ */
+export async function deletePhoto({ slug, library = LIBRARY, inbox = INBOX, trash = TRASH }) {
+  const name = path.basename(String(slug ?? ''));
+  const jsonPath = path.join(library, `${name}.json`);
+  if (!name || !fs.existsSync(jsonPath)) throw new Error(`No photo called ${name}`);
+  const record = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+
+  const { files, unsure } = await inboxCopiesOf(record, inbox);
+
+  const stamp = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
+  const id = `${name}__${stamp}`;
+  const dir = path.join(trash, id);
+  fs.mkdirSync(path.join(dir, 'inbox'), { recursive: true });
+
+  const imageName = path.basename(String(record.image ?? `./${name}.jpg`));
+  const moves = [
+    [jsonPath, path.join(dir, `${name}.json`)],
+    [path.join(library, imageName), path.join(dir, imageName)],
+    ...files.map((f) => [path.join(inbox, f), path.join(dir, 'inbox', f)]),
+  ].filter(([from]) => fs.existsSync(from));
+
+  // The record goes last, so if anything before it fails the photo is still
+  // whole in the library rather than half gone.
+  moves.push(moves.shift());
+  for (const [from, to] of moves) fs.renameSync(from, to);
+
+  fs.writeFileSync(
+    path.join(dir, 'deleted.json'),
+    `${JSON.stringify({ slug: name, image: imageName, inbox: files, deletedAt: new Date().toISOString() }, null, 2)}\n`,
+  );
+
+  return { slug: name, id, inbox: files, unsure, label: record.registration || record.aircraft || name };
+}
+
+/** Put a deleted photo back exactly where it was. */
+export function restorePhoto({ id, library = LIBRARY, inbox = INBOX, trash = TRASH }) {
+  const dir = path.join(trash, path.basename(String(id ?? '')));
+  const manifestPath = path.join(dir, 'deleted.json');
+  if (!id || !fs.existsSync(manifestPath)) throw new Error('Nothing to restore by that name');
+  const m = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+
+  const moves = [
+    [path.join(dir, `${m.slug}.json`), path.join(library, `${m.slug}.json`)],
+    [path.join(dir, m.image), path.join(library, m.image)],
+    ...m.inbox.map((f) => [path.join(dir, 'inbox', f), path.join(inbox, f)]),
+  ].filter(([from]) => fs.existsSync(from));
+
+  // Never over the top of something: an import since the delete may have
+  // brought a photo back under the same name.
+  const blocked = moves.filter(([, to]) => fs.existsSync(to)).map(([, to]) => path.basename(to));
+  if (blocked.length) throw new Error(`Already there again, so not restored: ${blocked.join(', ')}`);
+
+  fs.mkdirSync(inbox, { recursive: true });
+  // Image and inbox first, record last, so the library never lists a photo
+  // whose image is not there yet.
+  moves.push(moves.shift());
+  for (const [from, to] of moves) fs.renameSync(from, to);
+  fs.rmSync(dir, { recursive: true, force: true });
+  return { slug: m.slug };
 }
 
 export async function runImport({ from = INBOX, force = false, log = () => {}, library = LIBRARY } = {}) {

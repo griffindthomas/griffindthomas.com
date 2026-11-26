@@ -37,9 +37,11 @@ import YAML from 'yaml';
 import {
   INBOX,
   LIBRARY,
+  deletePhoto,
   findGaps,
   inspectReplacement,
   replaceImage,
+  restorePhoto,
   runImport,
 } from './photos.mjs';
 
@@ -1029,6 +1031,25 @@ const server = http.createServer(async (req, res) => {
         fs.rmSync(stagedPath(token, 'preview.jpg'), { force: true });
       }
       return json(res, 200, { ok: true });
+    }
+
+    // --- delete and undo --------------------------------------------------
+    if (req.method === 'POST' && url.pathname === '/api/photo/delete') {
+      const { slug } = JSON.parse((await readBody(req)).toString('utf8'));
+      try {
+        return json(res, 200, { ok: true, ...(await deletePhoto({ slug })) });
+      } catch (err) {
+        return json(res, 400, { error: String(err?.message ?? err) });
+      }
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/photo/restore') {
+      const { id } = JSON.parse((await readBody(req)).toString('utf8'));
+      try {
+        return json(res, 200, { ok: true, ...restorePhoto({ id }) });
+      } catch (err) {
+        return json(res, 400, { error: String(err?.message ?? err) });
+      }
     }
 
     // --- run the importer over the inbox ---------------------------------
