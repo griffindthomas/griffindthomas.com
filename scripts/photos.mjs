@@ -14,16 +14,23 @@
  * preserved; only `exif`, `source`, `image` and `lqip` are overwritten. That
  * is what lets the studio editor and the importer share one set of files
  * without either one stepping on the other.
+ *
+ * The one exception is a photo exported by the Lightroom plugin that nobody
+ * has filled in yet: its plate fields are seeded from the filename and the
+ * keywords (see lightroom.mjs), once, and never again after that.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import exifr from 'exifr';
+import { pluginStem, seedFromExport, zoneForAirport } from './lightroom.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const INBOX = path.join(ROOT, 'photos-inbox');
 export const LIBRARY = path.join(ROOT, 'src', 'content', 'photos');
+const AIRPORTS_FILE = path.join(ROOT, 'src', 'data', 'airports.json');
+const TYPES_FILE = path.join(ROOT, 'src', 'data', 'aircraft-types.json');
 
 /**
  * Long edge of the stored copy. The originals are up to 22 MP; committing
@@ -189,6 +196,35 @@ function exifBlock(ex, rawDate, previous) {
   };
 }
 
+/**
+ * The instant the shutter fired, to the hundredth of a second.
+ *
+ * Seconds alone are not enough: a burst puts several frames inside the same
+ * second, and those are different photographs.
+ */
+async function captureInstant(file) {
+  const t = await exifr
+    .parse(file, { pick: ['DateTimeOriginal', 'SubSecTimeOriginal', 'CreateDate'], reviveValues: false })
+    .catch(() => null);
+  const date = t?.DateTimeOriginal ?? t?.CreateDate ?? '';
+  return date ? `${date}.${t?.SubSecTimeOriginal ?? ''}` : '';
+}
+
+/**
+ * Which files are copies of one photograph.
+ *
+ * Camera names group by base name, as they always have. Lightroom plugin
+ * names cannot: the plugin adds `_2` both when the same frame is exported a
+ * second time and when two frames of a burst would get the same name, and
+ * the name alone cannot say which. The capture instant can. Same instant is
+ * the same frame (the N565AS pair is exactly that, to the hundredth); a
+ * different one is another photograph that happens to share the tags.
+ */
+function groupKey(file, instant) {
+  const stem = pluginStem(file);
+  return stem ? `${stem.core}|${instant}` : baseOf(file);
+}
+
 /** Highest pixel count wins; ties broken by larger file (less compression). */
 export async function pickBestCopies(dir) {
   const files = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png|tiff?|webp)$/i.test(f));
@@ -197,23 +233,99 @@ export async function pickBestCopies(dir) {
   for (const file of files) {
     const full = path.join(dir, file);
     const meta = await sharp(full).metadata();
+    const stem = pluginStem(file);
     const candidate = {
       file,
       full,
       base: baseOf(file),
+      plugin: Boolean(stem),
       width: meta.width,
       height: meta.height,
       px: meta.width * meta.height,
       bytes: fs.statSync(full).size,
     };
-    const cur = groups.get(candidate.base);
+    const key = groupKey(file, stem ? await captureInstant(full) : '');
+    const group = groups.get(key) ?? { best: null, core: stem?.core, firstCopy: Infinity };
+    const cur = group.best;
     if (!cur || candidate.px > cur.px || (candidate.px === cur.px && candidate.bytes > cur.bytes)) {
-      groups.set(candidate.base, candidate);
+      group.best = candidate;
     }
+    group.firstCopy = Math.min(group.firstCopy, stem?.copy ?? 0);
+    groups.set(key, group);
   }
 
-  return [...groups.values()].sort((a, b) => a.base.localeCompare(b.base));
+  // Name each plugin photograph. The one holding the lowest copy number (the
+  // unsuffixed file, normally) keeps the plain name, so a photo that was
+  // imported before bursts were told apart keeps its slug. Each other frame
+  // of the burst is named for its own copy number.
+  const byCore = new Map();
+  for (const g of groups.values()) {
+    if (!g.core) continue;
+    if (!byCore.has(g.core)) byCore.set(g.core, []);
+    byCore.get(g.core).push(g);
+  }
+  for (const [core, list] of byCore) {
+    list.sort((a, b) => a.firstCopy - b.firstCopy);
+    list.forEach((g, i) => {
+      g.best.base = i === 0 ? core : `${core}_${g.firstCopy}`;
+    });
+  }
+
+  return [...groups.values()].map((g) => g.best).sort((a, b) => a.base.localeCompare(b.base));
 }
+
+/**
+ * What the importer needs to know about the site, read once per run: the
+ * library itself (to learn how names are written), which record each source
+ * file already became, and the airport and type lists.
+ */
+function loadContext(library = LIBRARY) {
+  const entries = fs.existsSync(library)
+    ? fs
+        .readdirSync(library)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => {
+          try {
+            return { slug: f.replace(/\.json$/, ''), ...JSON.parse(fs.readFileSync(path.join(library, f), 'utf8')) };
+          } catch {
+            return null;
+          }
+        })
+        .filter(Boolean)
+    : [];
+
+  const bySource = new Map();
+  for (const e of entries) {
+    const file = e.source?.file;
+    if (!file) continue;
+    if (!bySource.has(file)) bySource.set(file, []);
+    bySource.get(file).push({ slug: e.slug, rawDate: String(e.exif?.rawDate ?? '') });
+  }
+
+  const readJson = (file, fallback) => {
+    try {
+      return JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+      return fallback;
+    }
+  };
+  const airports = readJson(AIRPORTS_FILE, {});
+  const catalogue = readJson(TYPES_FILE, []);
+
+  return {
+    entries,
+    bySource,
+    airports,
+    known: {
+      airports: Object.keys(airports),
+      types: catalogue.flatMap((f) => f.codes ?? []),
+      airlines: [...new Set(entries.map((e) => String(e.operator ?? '').split(' (')[0].trim()).filter(Boolean))],
+    },
+  };
+}
+
+/** The fields an export can fill in. */
+const SEEDED_KEYS = ['aircraft', 'typeCode', 'operator', 'registration', 'airport'];
 
 /** Blank scaffold. Every unknown is empty on purpose: a guess in a metadata
  *  plate reads as fact, and nobody ever goes back to check it. */
@@ -237,7 +349,10 @@ function emptySidecar() {
 /** Fields the importer owns outright and rewrites on every run. */
 const DERIVED_KEYS = ['image', 'lqip', 'exif', 'source'];
 
-export async function importOne(candidate, { force = false } = {}) {
+export async function importOne(candidate, { force = false, library = LIBRARY, context } = {}) {
+  const ctx = context ?? loadContext(library);
+  const notes = [];
+
   // Read first. Which slug this photo may have depends on when it was taken,
   // so the EXIF has to be in hand before any path is decided.
   const [full, raw] = await Promise.all([
@@ -249,21 +364,46 @@ export async function importOne(candidate, { force = false } = {}) {
   const ex = full ?? {};
   const rawDate = raw?.DateTimeOriginal ?? raw?.CreateDate ?? '';
 
-  const { slug, collidedWith } = resolveSlug(candidate.base, rawDate);
-  if (collidedWith) {
-    console.warn(
-      `  ${candidate.file}: ${collidedWith} is already a different photograph, ` +
-        `taken ${String(rawDate).slice(0, 10)} vs its own date. Filed as ${slug}.`,
-    );
-  }
+  // A plugin file that has been imported before goes back to the record it
+  // became, whatever its name would resolve to now. Burst frames are named by
+  // copy number, and a copy number is only stable while the same set of
+  // files sits in the inbox; the record a file already became is stable.
+  // The capture time still has to agree, so a different photograph that
+  // reuses an old filename is never mistaken for it.
+  const before = candidate.plugin
+    ? ctx.bySource.get(candidate.file)?.find((r) => !r.rawDate || !rawDate || r.rawDate === String(rawDate))
+    : undefined;
+  const { slug, collidedWith } = before ? { slug: before.slug } : resolveSlug(candidate.base, rawDate, { library });
 
   const jpegName = `${slug}.jpg`;
-  const jpegPath = path.join(LIBRARY, jpegName);
-  const jsonPath = path.join(LIBRARY, `${slug}.json`);
+  const jpegPath = path.join(library, jpegName);
+  const jsonPath = path.join(library, `${slug}.json`);
 
   const existing = fs.existsSync(jsonPath)
     ? JSON.parse(fs.readFileSync(jsonPath, 'utf8'))
     : null;
+
+  // Said once, when the separate record is made, not on every run after.
+  if (collidedWith && !existing) {
+    notes.push(
+      `${collidedWith} is already a different photograph, taken ${String(rawDate).slice(0, 10)} ` +
+        `vs its own date. Filed as ${slug}.`,
+    );
+  }
+
+  // What the Lightroom plugin wrote, for a photo nobody has filled in yet.
+  //
+  // A new photo, or one whose five plate fields are all still empty: nobody
+  // clears all five on purpose, so a record like that was never filled in
+  // (it was imported before this existed). A record with even one of them
+  // typed is the studio's, and nothing here touches it.
+  let seed = null;
+  if (candidate.plugin && (!existing || SEEDED_KEYS.every((k) => !existing[k]))) {
+    const tags = await exifr.parse(candidate.full, { tiff: false, xmp: true, iptc: true }).catch(() => null);
+    const keywords = [...[].concat(tags?.subject ?? []), ...[].concat(tags?.Keywords ?? [])];
+    seed = seedFromExport({ fileName: candidate.file, keywords, library: ctx.entries, known: ctx.known });
+    if (seed) notes.push(...seed.notes);
+  }
 
   // Cheap identity check: same original file, same byte count. Re-encoding a
   // 22 MP JPEG is the slow part, and skipping it keeps repeat runs instant
@@ -285,7 +425,12 @@ export async function importOne(candidate, { force = false } = {}) {
 
   const stored = await sharp(jpegPath).metadata();
 
-  const timezone = existing?.timezone ?? DEFAULT_TZ;
+  // The zone the camera clock was in, from the airport, when the record has
+  // not been given one of its own. Without this every Phoenix photo prints
+  // PST on its plate, an hour away from what the clock on the wall said.
+  const zone = seed?.fields.airport ? zoneForAirport(ctx.airports[seed.fields.airport]) : '';
+  const timezone =
+    zone && (!existing?.timezone || existing.timezone === DEFAULT_TZ) ? zone : (existing?.timezone ?? DEFAULT_TZ);
 
   const derived = {
     image: `./${jpegName}`,
@@ -301,11 +446,25 @@ export async function importOne(candidate, { force = false } = {}) {
   };
 
   // `shotAt` is derived ONCE then left alone. Re-deriving would silently undo
-  // any correction made in the studio for a photo whose EXIF is wrong.
+  // any correction made in the studio for a photo whose EXIF is wrong. The
+  // filename's date stands in when the export carries no capture time.
+  const fromExif = exifDateToLocalIso(rawDate);
   const shotAt =
-    existing?.shotAt ?? exifDateToLocalIso(rawDate) ?? '1970-01-01T00:00:00';
+    existing?.shotAt ?? fromExif ?? (seed?.date ? `${seed.date}T00:00:00` : null) ?? '1970-01-01T00:00:00';
+  if (seed?.date && fromExif && !fromExif.startsWith(seed.date)) {
+    notes.push(`The camera says ${fromExif.slice(0, 10)} and the filename says ${seed.date}. Kept the camera's date.`);
+  } else if (seed?.date && !fromExif && !existing) {
+    notes.push(`No capture time in the file, so it is dated ${seed.date} from the filename, with no time of day.`);
+  }
 
-  const merged = { ...emptySidecar(), ...(existing ?? {}), ...derived, shotAt, timezone };
+  const merged = {
+    ...emptySidecar(),
+    ...(existing ?? {}),
+    ...(seed?.fields ?? {}),
+    ...derived,
+    shotAt,
+    timezone,
+  };
 
   // Key order is stable so a metadata edit produces a one-line git diff
   // instead of a reshuffled file.
@@ -331,7 +490,14 @@ export async function importOne(candidate, { force = false } = {}) {
 
   fs.writeFileSync(jsonPath, `${JSON.stringify(ordered, null, 2)}\n`);
 
-  return { slug, jsonPath, reencoded: !unchanged || force, entry: ordered };
+  return {
+    slug,
+    jsonPath,
+    reencoded: !unchanged || force,
+    entry: ordered,
+    seeded: seed ? SEEDED_KEYS.filter((k) => ordered[k]).map((k) => ordered[k]) : null,
+    notes,
+  };
 }
 
 /**
@@ -387,11 +553,17 @@ export async function inspectReplacement({ slug, srcPath }) {
    * would outrank the re-crop and undo it on the next run.
    */
   const sourceName = existing?.source?.file ?? '';
-  const base = sourceName ? baseOf(sourceName) : '';
-  if (base && fs.existsSync(INBOX)) {
-    const siblings = fs
-      .readdirSync(INBOX)
-      .filter((f) => /\.(jpe?g|png|tiff?|webp)$/i.test(f) && baseOf(f) === base && f !== sourceName);
+  // Grouped exactly as pickBestCopies groups, so a burst frame sharing the
+  // name is not mistaken for a leftover copy of this one.
+  const plugin = Boolean(pluginStem(sourceName));
+  const key = sourceName ? groupKey(sourceName, plugin ? await captureInstant(srcPath) : '') : '';
+  if (key && fs.existsSync(INBOX)) {
+    const siblings = [];
+    for (const f of fs.readdirSync(INBOX)) {
+      if (!/\.(jpe?g|png|tiff?|webp)$/i.test(f) || f === sourceName) continue;
+      const instant = plugin && pluginStem(f) ? await captureInstant(path.join(INBOX, f)) : '';
+      if (groupKey(f, instant) === key) siblings.push(f);
+    }
     for (const f of siblings) {
       const m = await sharp(path.join(INBOX, f)).metadata().catch(() => null);
       if (m && m.width * m.height > meta.width * meta.height) {
@@ -472,14 +644,14 @@ export async function replaceImage({ slug, srcPath }) {
   return { slug, entry: updated, inboxPath };
 }
 
-export async function runImport({ from = INBOX, force = false, log = () => {} } = {}) {
+export async function runImport({ from = INBOX, force = false, log = () => {}, library = LIBRARY } = {}) {
   if (!fs.existsSync(from)) {
     fs.mkdirSync(from, { recursive: true });
     log(`created ${path.relative(ROOT, from)} - drop photos in there and run again`);
     return { imported: [], skipped: 0 };
   }
 
-  fs.mkdirSync(LIBRARY, { recursive: true });
+  fs.mkdirSync(library, { recursive: true });
 
   const candidates = await pickBestCopies(from);
   if (candidates.length === 0) {
@@ -487,15 +659,18 @@ export async function runImport({ from = INBOX, force = false, log = () => {} } 
     return { imported: [], skipped: 0 };
   }
 
+  const context = loadContext(library);
   const imported = [];
   for (const c of candidates) {
-    const result = await importOne(c, { force });
+    const result = await importOne(c, { force, library, context });
     imported.push(result);
     const mp = ((c.width * c.height) / 1e6).toFixed(1);
     log(
       `${result.reencoded ? 'import' : '  skip'}  ${result.slug.padEnd(14)} ` +
         `${c.file} (${c.width}x${c.height}, ${mp} MP)`,
     );
+    if (result.seeded?.length) log(`        filled in from the export: ${result.seeded.join(' · ')}`);
+    for (const n of result.notes) log(`        note: ${n}`);
   }
 
   return { imported, skipped: imported.filter((i) => !i.reencoded).length };

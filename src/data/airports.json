@@ -38,5 +38,13 @@
     "city": "Boston, Massachusetts",
     "lat": 42.3629,
     "lon": -71.0064
+  },
+  "KLUF": {
+    "icao": "KLUF",
+    "iata": "LUF",
+    "name": "Luke Air Force Base",
+    "city": "Glendale, Arizona",
+    "lat": 33.535,
+    "lon": -112.383
   }
 }
