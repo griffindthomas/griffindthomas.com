@@ -1,0 +1,33 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N931AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-26T14:50:48",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-b39m-n931ak-ksea-2026-11-26.jpg",
+  "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBACdASoYABAAPu1mqk4ppaOiMAgBMB2JQBOmUDX/wHoQH1wt4hdNXFPAAP7qryxFaPPnIQDJCUoBbmj/ebGq/t50OZcm3gYNxubXsdUb+iKNhq5NasHMIRn0xP6abthJaGWt2rNmDdX3674LYdxx/Xg7D35BeVGMFw6Omng25EV8O4BqHusAAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 118,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 500,
+    "rawDate": "2026:11:26 14:50:48"
+  },
+  "source": {
+    "file": "Alaska_B39M_N931AK_KSEA_2026-11-26.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 11013946,
+    "originalLongEdge": 5529
+  }
+}
