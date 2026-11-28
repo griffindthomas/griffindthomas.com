@@ -208,6 +208,45 @@ function distinctive(name) {
 }
 
 /**
+ * Who flies an Alaska Airlines aeroplane, from the last two letters of its
+ * registration, so the Lightroom plugin needs one Alaska button rather than
+ * three.
+ *
+ * Two suffixes are fixed: QX is Horizon and SY is SkyWest. Anything else is
+ * read off the library, from how Alaska photos with the same ending are
+ * already labelled. That is how MK comes out as Horizon (N652MK says so) and
+ * AS, AK, HA and VA come out as plain mainline Alaska, and it keeps working
+ * if a new ending turns up and gets labelled once by hand.
+ *
+ * The spelling comes from the library too, so a new photo says "Skywest" if
+ * that is how the others say it. Returns '' when the ending tells nothing.
+ */
+const ALASKA_REGIONALS = { QX: 'Horizon', SY: 'SkyWest' };
+
+function alaskaOperator(registration, brand, library) {
+  const suffix = tailKey(registration).slice(-2);
+  if (!/^[A-Z]{2}$/.test(suffix)) return '';
+
+  const fixed = ALASKA_REGIONALS[suffix];
+  if (fixed) {
+    // "(Skywest)" as written anywhere in the library, Delta's included: it
+    // is the spelling that is being borrowed, not the airline.
+    const spelled = mostCommon(
+      library
+        .map((p) => /\(([^)]+)\)\s*$/.exec(String(p.operator ?? ''))?.[1] ?? '')
+        .filter((name) => name.toLowerCase() === fixed.toLowerCase()),
+    );
+    return `${brand} (${spelled || fixed})`;
+  }
+
+  return mostCommon(
+    library
+      .filter((p) => brandOf(p.operator) === brand && tailKey(p.registration).endsWith(suffix))
+      .map((p) => p.operator),
+  );
+}
+
+/**
  * Everything the export says about a new photo, as sidecar fields.
  *
  * Names follow the library before the keywords. The library is what the site
@@ -286,6 +325,19 @@ export function seedFromExport({ fileName, keywords = [], library = [], known = 
     }
   } else if (previous?.operator) {
     fields.operator = previous.operator;
+  }
+
+  // Alaska's regionals, from the registration. Only for Alaska: SkyWest
+  // flies for Delta, United and American too, and an SY tail under one of
+  // those must never come out as an Alaska aeroplane.
+  if (reg && fields.operator && distinctive(brandOf(fields.operator)) === 'alaska') {
+    const byTail = alaskaOperator(reg, brandOf(fields.operator), library);
+    if (byTail && byTail !== fields.operator) {
+      if (previous?.operator && previous.operator !== byTail) {
+        notes.push(`${reg} was ${previous.operator} in your earlier photo; its tail says ${byTail}. Used ${byTail}.`);
+      }
+      fields.operator = byTail;
+    }
   }
 
   // Airport: only a code the site already has, or the build would fail on it.
