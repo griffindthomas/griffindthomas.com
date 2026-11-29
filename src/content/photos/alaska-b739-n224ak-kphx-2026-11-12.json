@@ -12,7 +12,7 @@
   ],
   "featured": false,
   "order": 0,
-  "draft": false,
+  "draft": true,
   "shotAt": "2026-11-12T13:02:03",
   "timezone": "America/Phoenix",
   "image": "./alaska-b739-n224ak-kphx-2026-11-12.jpg",
