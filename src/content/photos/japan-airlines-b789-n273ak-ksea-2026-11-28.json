@@ -1,0 +1,36 @@
+{
+  "aircraft": "Boeing 787-9",
+  "typeCode": "B789",
+  "operator": "Japan Airlines",
+  "registration": "JA866J",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T11:55:12",
+  "timezone": "America/Los_Angeles",
+  "image": "./japan-airlines-b789-n273ak-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOkCYhgT4w0QPWz9lEAAP5RoTdF5SLEev2XCXu+gQ1KC1VJU3r+JWOXK3XedV8JayEZENIsQE/err1Q7EA5xT9VjsyA98CmhdKsh25tF4bBQ33L62f7kBl8jhZrgAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 300,
+    "aperture": 8,
+    "shutter": "1/2000",
+    "iso": 800,
+    "rawDate": "2026:11:28 11:55:12"
+  },
+  "source": {
+    "file": "Japan-Airlines_B789_N273AK_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 9369576,
+    "originalLongEdge": 5179
+  }
+}

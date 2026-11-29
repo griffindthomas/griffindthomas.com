@@ -1,0 +1,36 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Alaska Airlines",
+  "registration": "N467AS",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T12:44:59",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-b739-n467as-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwAwCdASoYABAAPu1yrU+pp6QiMAgBMB2JYwCdACHPDdP2kRAg6AD+3nC9TuatEiDEM1C/8KfdLgHXEpzv9Jx4rz0aqZH7IHyE8tmkUgIef9Ia9g5v6s4NnvzlOiMt4K7ITbbQON6EsSCs2LJS1RRujC+QOUUTRjz3IsqzwAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 400,
+    "rawDate": "2026:11:28 12:44:59"
+  },
+  "source": {
+    "file": "Alaska_B739_N467AS_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 7201401,
+    "originalLongEdge": 4647
+  }
+}

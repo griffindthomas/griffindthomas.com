@@ -1,0 +1,36 @@
+{
+  "aircraft": "Airbus A350-900",
+  "typeCode": "A359",
+  "operator": "Delta",
+  "registration": "N515DN",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T12:28:30",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-a359-n515dn-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUGYwCDlTAl2CQPUE+wAA94pRTMhyYFmX3PoFf548jnu92w+1HZ6pgSmg0ZDz6FXGroPaaCOyAR2JL4gSaFJAhP9ew3I8hmyyyWGSju4ahUpQt53+98BG6fvBvCRME+7w7hNGoAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 320,
+    "rawDate": "2026:11:28 12:28:30"
+  },
+  "source": {
+    "file": "Delta_A359_N515DN_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 15943833,
+    "originalLongEdge": 6960
+  }
+}

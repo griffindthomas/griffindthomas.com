@@ -1,0 +1,36 @@
+{
+  "aircraft": "Boeing 787-10",
+  "typeCode": "B78X",
+  "operator": "Korean Air",
+  "registration": "HL8537",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Korean Air's new livery.",
+  "tags": [
+    "airliner",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T12:39:41",
+  "timezone": "America/Los_Angeles",
+  "image": "./korean-airlines-b789-hl8537-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoYABAAPu1qrU8ppiQiMAgBMB2JYgCdGuzt/8B7ufzWcqCTsPhwAP7Fzs/rBUSJ4agnsJ2Z3+l2RTSFG1Z9o685b47ZORsn13Rx/NoRQdvEn2N/s0yiT7TmFHT3Y/QUChgmyHvYxFhcLfaIvRX8J/eocyne18lSxEFEAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 320,
+    "rawDate": "2026:11:28 12:39:41"
+  },
+  "source": {
+    "file": "Korean-Airlines_B789_HL8537_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 11111266,
+    "originalLongEdge": 5745
+  }
+}

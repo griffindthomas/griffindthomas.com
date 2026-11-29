@@ -1,0 +1,36 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Alaska Airlines",
+  "registration": "N224AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T12:20:14",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-b739-n224ak-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoYABAAPu1orU6ppiSiMAgBMB2JYgCdIMgBx48kkKU6HphwANOqqLhHC8R78oKNgiKDqRrXte+5biqhBXiEIocaYw1FMm3Za/krHxp2BkJdFPuSFdISbLTPKPDatWdfHSVDGqHpTtRGi3Vv3CQ/R0RT/IiA6IuIiIeGAAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 118,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 320,
+    "rawDate": "2026:11:28 12:20:14"
+  },
+  "source": {
+    "file": "Alaska_B739_N224AK_KSEA_2026-11-28_2.jpg",
+    "width": 2800,
+    "height": 1866,
+    "bytes": 9258435,
+    "originalLongEdge": 5336
+  }
+}

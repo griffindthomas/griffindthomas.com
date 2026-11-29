@@ -1,0 +1,36 @@
+{
+  "aircraft": "Embraer E175",
+  "typeCode": "E75L",
+  "operator": "Delta (Skywest)",
+  "registration": "N298SY",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T11:39:04",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-e75l-n298sy-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JYgCdAB579jv3MH8JM5AA9uylLRJDfPdZ/l0QoltCQeSicrcZTuIl7rfoJXzDsEEDTDjQ7kjjswd93ifHWbQ0hWmJN7diMiEWTMzwfOr2EheyQgoxexAXvsFIs0t2wJNk2vWAAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 183,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 500,
+    "rawDate": "2026:11:28 11:39:04"
+  },
+  "source": {
+    "file": "Delta_E75L_N298SY_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 12456933,
+    "originalLongEdge": 6433
+  }
+}

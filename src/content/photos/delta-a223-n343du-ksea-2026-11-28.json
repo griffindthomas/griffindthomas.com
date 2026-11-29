@@ -1,0 +1,36 @@
+{
+  "aircraft": "Airbus A220-300",
+  "typeCode": "BCS3",
+  "operator": "Delta",
+  "registration": "N343DU",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": true,
+  "shotAt": "2026-11-28T12:15:12",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-a223-n343du-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQDG9B6JflFtWyveDY9cAP7tjfBXPAsV5dhzSBvsaIqLGMXSHA8KfPyWDZ1WJo7lHqUTVFmzUlev/XuqKdgZnV12geLGJYtTGYKZLkYfD+KQ/0Bknk6XzaYkHbhr9Ml6iAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 113,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 400,
+    "rawDate": "2026:11:28 12:15:12"
+  },
+  "source": {
+    "file": "Delta_A223_N343DU_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 13139601,
+    "originalLongEdge": 6615
+  }
+}

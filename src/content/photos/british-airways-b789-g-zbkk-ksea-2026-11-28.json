@@ -1,0 +1,36 @@
+{
+  "aircraft": "Boeing 787-9",
+  "typeCode": "B789",
+  "operator": "British Airways",
+  "registration": "G-ZBKK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T11:51:49",
+  "timezone": "America/Los_Angeles",
+  "image": "./british-airways-b789-g-zbkk-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoYABAAPu1kqU2ppaOiMAgBMB2JZQC7H8ACtu5XyW+jcoI8AAD+jOmPdXlUotniikRd8wlsaa70Y+LmiXat3flksYpezcBnIxpq9muqJQZP3wR4FGl6OIHLeYAAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 270,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 320,
+    "rawDate": "2026:11:28 11:51:49"
+  },
+  "source": {
+    "file": "British-Airways_B789_G-ZBKK_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 8661285,
+    "originalLongEdge": 5637
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "aircraft": "Embraer E175",
+  "typeCode": "E75L",
+  "operator": "American Airlines",
+  "registration": "N280NN",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T12:43:46",
+  "timezone": "America/Los_Angeles",
+  "image": "./american-e75l-n280nn-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBYdhDreNSn3SAkZ6AD+32/WeZLYiSEsd/mX7S9oQ0Kknz8pdImWBNyAmpJQmfJ20PRV2ublhyzVOtvJ3mWw18bh4mO7Hnlr5cAr7ncWi4fFikB1gAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 135,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 400,
+    "rawDate": "2026:11:28 12:43:46"
+  },
+  "source": {
+    "file": "American_E75L_N280NN_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 7600295,
+    "originalLongEdge": 4831
+  }
+}

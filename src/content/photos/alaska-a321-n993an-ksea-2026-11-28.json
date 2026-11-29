@@ -1,0 +1,36 @@
+{
+  "aircraft": "Airbus A321-200",
+  "typeCode": "A321",
+  "operator": "American Airlines",
+  "registration": "N993AN",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T12:00:43",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-a321-n993an-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoYABAAPu1iqk2ppaQiMAgBMB2JYgCdMoKNmAsV9sd5uunOb8AA/layIjSBGkRjWo5OvCGWvnaCHWHSRFKHGiyfksne6FhzowhN6OjrQg5U2E/+Nhd1NJ20GbzBqt9dpWSo/Df4LkRuYUu9qJXeOKojX5W7IAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 108,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 400,
+    "rawDate": "2026:11:28 12:00:43"
+  },
+  "source": {
+    "file": "Alaska_A321_N993AN_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1866,
+    "bytes": 8785474,
+    "originalLongEdge": 4958
+  }
+}

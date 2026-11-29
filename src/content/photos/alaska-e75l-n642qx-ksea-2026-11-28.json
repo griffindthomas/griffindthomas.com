@@ -1,0 +1,36 @@
+{
+  "aircraft": "Embraer E175",
+  "typeCode": "E75L",
+  "operator": "Alaska Airlines (Horizon)",
+  "registration": "N642QX",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-11-28T11:43:16",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-e75l-n642qx-ksea-2026-11-28.jpg",
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYABAAPu1oqk6ppiQiMAgBMB2JYgCw7CHZp0gvuiRKGMrgAPdbc27H1FLg1wseS+oTywWYRocGu5Nue/bgBCt9TGybuWAh+uxOVWgpZAxLxKV9GzlFu2jBQvjxCtqrKbWy6AAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 200,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 400,
+    "rawDate": "2026:11:28 11:43:16"
+  },
+  "source": {
+    "file": "Alaska_E75L_N642QX_KSEA_2026-11-28.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 12723180,
+    "originalLongEdge": 6522
+  }
+}
