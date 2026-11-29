@@ -31,6 +31,16 @@ const PLUGIN_AIRLINES = ['Alaska', 'Delta', 'United', 'American', 'Southwest', '
 const PLUGIN_TYPES = ['B738', 'B38M', 'B39M', 'B789', 'B77W', 'A21N', 'E75L', 'F35'];
 const PLUGIN_AIRPORTS = ['KSEA', 'KBFI', 'KPAE', 'KPHX', 'KLUF'];
 
+/**
+ * Type codes that some type buttons write but the catalogue spells another
+ * way. The A220 kept Bombardier's ICAO codes, so "A223" is BCS3. The name is
+ * what goes in the aircraft field when the library has no photo of the type yet.
+ */
+const TYPE_ALIASES = {
+  A221: { code: 'BCS1', name: 'Airbus A220-100' },
+  A223: { code: 'BCS3', name: 'Airbus A220-300' },
+};
+
 /** First words that mark a keyword as an aircraft type rather than anything else. */
 const MAKERS = new Set(
   'airbus boeing embraer bombardier lockheed mcdonnell douglas de havilland atr cessna gulfstream ' +
@@ -288,6 +298,18 @@ export function seedFromExport({ fileName, keywords = [], library = [], known = 
   // as a catalogue code when exactly one fits, with the keyword's maker
   // deciding between Airbus and Boeing ("Airbus A330-200" -> A332). Failing
   // that, the code the library already pairs with the keyword's name.
+  let aliasName = '';
+  if (!parsed.typeCode) {
+    const types = new Set([...PLUGIN_TYPES, ...(known.types ?? [])]);
+    const alias = parsed.unplaced.find((part) => types.has(TYPE_ALIASES[part]?.code));
+    if (alias) {
+      ({ code: parsed.typeCode, name: aliasName } = TYPE_ALIASES[alias]);
+      parsed.unplaced = parsed.unplaced.filter((p) => p !== alias);
+      notes.push(`Read "${alias}" in the filename as ${parsed.typeCode}.`);
+    }
+  }
+  // A type keyword with no space in it is a code ("A321", "A223"), not a name.
+  const kwName = /\s/.test(kw.aircraft) ? kw.aircraft : '';
   if (!parsed.typeCode) {
     const types = new Set([...PLUGIN_TYPES, ...(known.types ?? [])]);
     const maker = words(kw.aircraft).split(' ')[0];
@@ -334,11 +356,12 @@ export function seedFromExport({ fileName, keywords = [], library = [], known = 
   if (fields.typeCode) {
     fields.aircraft =
       (previous?.typeCode === fields.typeCode ? previous.aircraft : '') ||
-      (fields.typeCode === parsed.typeCode ? kw.aircraft : '') ||
+      (fields.typeCode === parsed.typeCode ? kwName : '') ||
       mostCommon(library.filter((p) => p.typeCode === fields.typeCode).map((p) => p.aircraft)) ||
+      (fields.typeCode === parsed.typeCode ? aliasName : '') ||
       '';
-  } else if (kw.aircraft) {
-    fields.aircraft = kw.aircraft;
+  } else if (kwName) {
+    fields.aircraft = kwName;
   }
 
   // Operator: the brand the library already uses for this airline.

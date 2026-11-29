@@ -102,6 +102,23 @@ let typeCodes = deriveTypeCodes();
 
 const sidecarPath = (slug) => path.join(LIBRARY, `${slug}.json`);
 
+// --- the same tail, more than once ------------------------------------------
+
+/**
+ * Which repeat airframes have been looked at, and which photos they had then.
+ *
+ * Keyed by registration with the punctuation taken out, the same way the
+ * studio groups them. A tail is checked for exactly the photos listed; a new
+ * shot of it is a photo that is not on the list, and that is what brings it
+ * back for another look. A photo deleted since does not, because there is
+ * nothing new to compare.
+ *
+ * Committed with the photos rather than kept in .cache, so a clean checkout
+ * does not ask for every tail to be checked again.
+ */
+const REVIEWS_FILE = path.join(HERE, 'duplicate-reviews.json');
+const readReviews = () => (fs.existsSync(REVIEWS_FILE) ? readJson(REVIEWS_FILE) : {});
+
 // --- replacing one photo's image -------------------------------------------
 
 /**
@@ -753,6 +770,7 @@ const server = http.createServer(async (req, res) => {
         airports,
         typeCodes,
         aircraftTypes,
+        reviews: readReviews(),
         // The board draws everything against its largest aeroplane, so the
         // editor's preview has to know the same number or a new type would be
         // previewed at one size and published at another.
@@ -1052,6 +1070,31 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    // --- repeat airframes: checked, or back for another look --------------
+    if (req.method === 'POST' && url.pathname === '/api/duplicates/check') {
+      const { tail, slugs } = JSON.parse((await readBody(req)).toString('utf8'));
+      if (!/^[A-Z0-9]{1,15}$/.test(String(tail ?? ''))) return json(res, 400, { error: 'bad tail number' });
+      if (!Array.isArray(slugs) || slugs.length < 2) return json(res, 400, { error: 'nothing to check' });
+      const missing = slugs.filter((s) => !/^[a-z0-9-]+$/.test(String(s)) || !fs.existsSync(sidecarPath(s)));
+      if (missing.length) return json(res, 400, { error: `No such photo: ${missing.join(', ')}` });
+
+      const reviews = readReviews();
+      // The local date: toISOString() is UTC, which is already tomorrow on a
+      // Seattle evening.
+      reviews[tail] = { checked: new Date().toLocaleDateString('en-CA'), photos: [...new Set(slugs)].sort() };
+      // Sorted, so the file diffs cleanly in git however the tails were checked.
+      writeJson(REVIEWS_FILE, Object.fromEntries(Object.entries(reviews).sort(([a], [b]) => a.localeCompare(b))));
+      return json(res, 200, { ok: true, reviews });
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/duplicates/uncheck') {
+      const { tail } = JSON.parse((await readBody(req)).toString('utf8'));
+      const reviews = readReviews();
+      delete reviews[String(tail ?? '')];
+      writeJson(REVIEWS_FILE, reviews);
+      return json(res, 200, { ok: true, reviews });
+    }
+
     // --- run the importer over the inbox ---------------------------------
     if (req.method === 'POST' && url.pathname === '/api/import') {
       const lines = [];
@@ -1085,7 +1128,9 @@ const server = http.createServer(async (req, res) => {
        * and the rest, which is the same trap as `git add -A` in a smaller
        * shape.
        */
-      const OWNED_FILES = ['src/data/airports.json', 'src/data/aircraft-types.json'];
+      // Plus the list of repeat airframes already checked, so the Duplicates
+      // tab remembers them on another checkout.
+      const OWNED_FILES = ['src/data/airports.json', 'src/data/aircraft-types.json', 'scripts/duplicate-reviews.json'];
       const OWNED = [...OWNED_DIRS, ...OWNED_FILES];
       const owns = (f) => OWNED_DIRS.some((d) => f.startsWith(`${d}/`)) || OWNED_FILES.includes(f);
 
@@ -1120,9 +1165,13 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, { ok: true, log: ['Nothing of yours to publish.', ...note] });
       }
 
+      // `git add` fails outright on a path that neither exists nor is tracked,
+      // which is what the reviews file is until the first tail is checked.
+      const addable = OWNED.filter((f) => fs.existsSync(path.join(ROOT, f)) || changed.includes(f));
+
       const log = [];
       for (const step of [
-        ['add', '--', ...OWNED],
+        ['add', '--', ...addable],
         ['commit', '-m', message || 'Update photos'],
         ['push'],
       ]) {

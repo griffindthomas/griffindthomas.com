@@ -400,6 +400,72 @@
       .dupe:hover { text-decoration: underline; }
       .art { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
       .art .label[data-bad] { color: var(--signal); }
+
+      /* Duplicates: every shot of one tail, side by side ------------------- */
+      .tab .count { color: var(--signal); margin-left: 4px; }
+      #dupe-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; }
+      #dupe-bar label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+      #dupe-bar input { accent-color: var(--signal); }
+      .dupe-head { display: flex; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+      .dupe-head h2 { font-family: var(--mono); font-size: 22px; letter-spacing: 0.04em; font-weight: 500; margin: 0; }
+      .dupe-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 22px 18px;
+        margin-bottom: 18px;
+      }
+      .dupe-tile { margin: 0; }
+      /* One shape for every tile, so a cropped frame does not throw the row
+         out of line with the ones beside it. */
+      .dupe-tile img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: contain;
+        display: block;
+        background: var(--sunk);
+        cursor: zoom-in;
+        transition: opacity 140ms ease;
+      }
+      .dupe-tile[data-hidden] img { opacity: 0.35; }
+      .dupe-tile figcaption {
+        margin-top: 8px;
+        display: grid;
+        gap: 2px;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        color: var(--graphite);
+        line-height: 1.6;
+      }
+      .dupe-tile .hide {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        cursor: pointer;
+        color: var(--ink);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .dupe-tile .hide input { accent-color: var(--signal); }
+      .dupe-tile .flag { color: var(--signal); }
+      .dupe-tile .edit { justify-self: start; font-size: 10px; padding: 3px 8px; margin-top: 4px; }
+      .dupe-empty { color: var(--graphite); }
+
+      #zoom {
+        position: fixed;
+        inset: 0;
+        z-index: 210;
+        background: rgb(0 0 0 / 88%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 20px;
+        cursor: zoom-out;
+      }
+      #zoom[hidden] { display: none; }
+      #zoom img { max-width: 100%; max-height: calc(100vh - 70px); display: block; }
+      #zoom .label { color: #ddd; }
     </style>
   </head>
 
@@ -408,6 +474,7 @@
       <h1>Studio</h1>
       <nav class="tabs">
         <button class="tab" data-tab="photos" aria-pressed="true">Photos</button>
+        <button class="tab" data-tab="dupes" aria-pressed="false">Duplicates<span class="count" data-dupe-count></span></button>
         <button class="tab" data-tab="projects" aria-pressed="false">Projects</button>
         <button class="tab" data-tab="trips" aria-pressed="false">Trips</button>
         <button class="tab" data-tab="airports" aria-pressed="false">Airports</button>
@@ -457,6 +524,23 @@
 
       <!-- Every type code the site knows, so the box offers real ones. -->
       <datalist id="type-codes"></datalist>
+      </div>
+
+      <!-- Every shot of one tail at a time. Reads the photo cards above rather
+           than its own copy of the data, so an edit made on either tab is
+           already true on the other, and a stale copy can never save over it. -->
+      <div id="panel-dupes" hidden>
+        <div id="dupe-bar">
+          <button type="button" data-dupe-prev>&larr; Previous</button>
+          <span class="label" data-dupe-where></span>
+          <button type="button" data-dupe-next>Next &rarr;</button>
+          <span class="spacer"></span>
+          <label class="label"><input type="checkbox" data-dupe-all /> Include ones already checked</label>
+        </div>
+        <div id="dupe-group"></div>
+        <p class="label" style="margin: 18px 0 0">
+          Arrow keys move between tails. Number keys hide or show that photo. Click a photo to see it full size.
+        </p>
       </div>
 
       <div id="panel-projects" hidden>
@@ -512,6 +596,11 @@
       </div>
     </main>
 
+    <div id="zoom" hidden>
+      <img alt="" />
+      <span class="label" data-zoom-caption></span>
+    </div>
+
     <!-- Shown only while a dropped file is waiting to be confirmed. Nothing
          about the photo changes until Replace is pressed. -->
     <div id="replace" hidden>
@@ -552,6 +641,10 @@
       let AIRPORTS = {};
       let TYPE_CODES = [];
       let AIRCRAFT = [];
+      /** Repeat tails already looked at: tail -> { checked, photos: [slug] }. */
+      let REVIEWS = {};
+      /** What the server sent for each photo, for the parts the cards do not show as fields. */
+      let PHOTO_INFO = new Map();
       /** The largest aeroplane on the board, which every plate is drawn against. */
       let REFERENCE = 1;
       // Replaced by whatever the server says, which is the schema's own list.
@@ -1197,10 +1290,13 @@
 
         AIRCRAFT = state.aircraftTypes ?? [];
         REFERENCE = state.reference ?? 1;
+        REVIEWS = state.reviews ?? {};
+        PHOTO_INFO = new Map(state.photos.map((p) => [p.slug, p]));
 
         $("#cards").innerHTML = state.photos.map((p) => card(p, state.gaps)).join("");
         markDuplicates();
         applyFind();
+        if (!$("#panel-dupes").hidden) renderDupes();
         wireReplaceDrops();
         $("#airport-cards").innerHTML = airportList(AIRPORTS);
         $("#aircraft-cards").innerHTML = aircraftList(AIRCRAFT);
@@ -2392,6 +2488,7 @@
           note.title = "Show only this aeroplane";
           note.dataset.reg = reg;
         }
+        updateDupeCount();
       }
 
       // Clicking the note narrows to that airframe, which is the thing you
@@ -2414,6 +2511,294 @@
         $("#find").focus();
       });
 
+      // --- duplicates: every shot of one tail, side by side --------------------
+
+      /**
+       * Repeat tails, newest shot first, so whatever was just imported is what
+       * comes up.
+       *
+       * Built from the photo cards, not from the data load() received. The
+       * cards are where edits happen, so a registration corrected a minute ago
+       * on the Photos tab already moves the photo to its proper group here.
+       *
+       * A tail counts as checked only while every photo of it was on the list
+       * when it was checked. One that was not is a new shot, which is what
+       * brings the tail back.
+       */
+      function dupeGroups() {
+        const groups = new Map();
+        for (const section of document.querySelectorAll("#cards .card")) {
+          const reg = tail(fieldOf(section, "registration"));
+          if (reg) groups.set(reg, [...(groups.get(reg) ?? []), section]);
+        }
+        return [...groups]
+          .filter(([, sections]) => sections.length > 1)
+          .map(([reg, sections]) => {
+            // Oldest on the left, the order they were taken in.
+            sections.sort((a, b) => fieldOf(a, "shotAt").localeCompare(fieldOf(b, "shotAt")));
+            const slugs = sections.map((s) => s.dataset.slug);
+            const review = REVIEWS[reg];
+            const fresh = review ? slugs.filter((s) => !review.photos.includes(s)) : [];
+            return {
+              reg,
+              sections,
+              slugs,
+              review,
+              fresh,
+              checked: Boolean(review) && fresh.length === 0,
+              newest: fieldOf(sections.at(-1), "shotAt"),
+            };
+          })
+          .sort((a, b) => b.newest.localeCompare(a.newest) || a.reg.localeCompare(b.reg));
+      }
+
+      /** The tail on screen, kept by name so a re-render stays on it. */
+      let dupeTail = null;
+      let dupeIndex = 0;
+
+      function dupeList() {
+        const all = dupeGroups();
+        return $("[data-dupe-all]").checked ? all : all.filter((g) => !g.checked);
+      }
+
+      function updateDupeCount() {
+        const open = dupeGroups().filter((g) => !g.checked).length;
+        $("[data-dupe-count]").textContent = open ? ` ${open}` : "";
+      }
+
+      const fmtShot = (s) => String(s ?? "").replace("T", " ").slice(0, 16);
+
+      function dupeTile(section, i, group) {
+        const slug = section.dataset.slug;
+        const info = PHOTO_INFO.get(slug) ?? {};
+        const hidden = section.querySelector('[name="draft"]').checked;
+        const raw = info.exif?.rawDate ?? "";
+        // Two exports of one frame look alike for a reason: they are the same
+        // picture. Same second of the same camera is the giveaway.
+        const twin = raw
+          ? group.sections.findIndex((s) => s !== section && PHOTO_INFO.get(s.dataset.slug)?.exif?.rawDate === raw)
+          : -1;
+        const airport = fieldOf(section, "airport") || fieldOf(section, "location");
+        const size = info.source?.width ? `${info.source.width} x ${info.source.height}` : "";
+        return `
+          <figure class="dupe-tile" data-slug="${esc(slug)}"${hidden ? " data-hidden" : ""}>
+            <img src="/img/${esc(slug)}.jpg" alt="" data-zoom />
+            <figcaption>
+              <label class="hide"><input type="checkbox" data-dupe-hide${hidden ? " checked" : ""} /> ${i + 1} &middot; Hide from site</label>
+              <span>${esc([fmtShot(fieldOf(section, "shotAt")), airport, size].filter(Boolean).join(" / "))}</span>
+              <span>${esc([fieldOf(section, "operator"), fieldOf(section, "aircraft")].filter(Boolean).join(" / "))}</span>
+              <span>${esc(slug)}${section.querySelector('[name="featured"]').checked ? " / featured" : ""}</span>
+              ${group.fresh.includes(slug) ? `<span class="flag">New since it was checked</span>` : ""}
+              ${twin >= 0 ? `<span class="flag">Same second as ${twin + 1}: one frame exported twice, or a burst</span>` : ""}
+              <button type="button" class="edit" data-dupe-edit>Edit on Photos</button>
+            </figcaption>
+          </figure>`;
+      }
+
+      function dupeSummary(group) {
+        const hidden = group.sections.filter((s) => s.querySelector('[name="draft"]').checked).length;
+        const first = group.sections[0];
+        return [
+          fieldOf(first, "operator"),
+          fieldOf(first, "aircraft"),
+          `${group.sections.length} photos`,
+          hidden ? `${hidden} hidden` : "",
+          hidden === group.sections.length ? "every one is hidden, so it is not on the site at all" : "",
+        ]
+          .filter(Boolean)
+          .join(" / ");
+      }
+
+      function renderDupes() {
+        const list = dupeList();
+        const box = $("#dupe-group");
+        if (!list.length) {
+          dupeTail = null;
+          $("[data-dupe-where]").textContent = "";
+          box.innerHTML = `<p class="dupe-empty">Every tail you have more than one of is checked. A new shot of one brings it back here.</p>`;
+          $("[data-dupe-prev]").disabled = $("[data-dupe-next]").disabled = true;
+          return;
+        }
+
+        const at = list.findIndex((g) => g.reg === dupeTail);
+        dupeIndex = at >= 0 ? at : Math.min(dupeIndex, list.length - 1);
+        const group = list[dupeIndex];
+        dupeTail = group.reg;
+
+        $("[data-dupe-where]").textContent = `${dupeIndex + 1} of ${list.length}`;
+        $("[data-dupe-prev]").disabled = $("[data-dupe-next]").disabled = list.length < 2;
+
+        const checkedNote = group.review
+          ? group.checked
+            ? `Checked ${group.review.checked}`
+            : `Checked ${group.review.checked}, ${group.fresh.length} new since`
+          : "";
+        box.innerHTML = `
+          <div class="dupe-head">
+            <h2>${esc(fieldOf(group.sections[0], "registration").trim() || group.reg)}</h2>
+            <span class="label" data-dupe-summary>${esc(dupeSummary(group))}</span>
+            ${checkedNote ? `<span class="label" style="color: var(--signal)">${esc(checkedNote)}</span>` : ""}
+          </div>
+          <div class="dupe-grid">${group.sections.map((s, i) => dupeTile(s, i, group)).join("")}</div>
+          <div class="row-actions">
+            ${
+              group.checked
+                ? `<button type="button" data-dupe-uncheck>Not checked after all</button>`
+                : `<button type="button" class="primary" data-dupe-check>Done with ${esc(group.reg)}, next</button>`
+            }
+            <span class="spacer"></span>
+            <span class="status" data-dupe-status></span>
+          </div>`;
+      }
+
+      function moveDupe(step) {
+        const list = dupeList();
+        if (!list.length) return;
+        dupeIndex = (dupeIndex + step + list.length) % list.length;
+        dupeTail = list[dupeIndex].reg;
+        renderDupes();
+        window.scrollTo({ top: 0 });
+      }
+
+      const cardFor = (slug) => document.querySelector(`#cards .card[data-slug="${CSS.escape(slug)}"]`);
+
+      /**
+       * Hide or show one photo by ticking the box on its card in the Photos
+       * tab and saving that card, exactly as if it had been ticked there. The
+       * card is the copy that gets saved whenever anything on it changes, so
+       * it has to be the one that knows.
+       */
+      async function setHidden(tile, on) {
+        const section = cardFor(tile.dataset.slug);
+        if (!section) return;
+        section.querySelector('[name="draft"]').checked = on;
+        tile.toggleAttribute("data-hidden", on);
+        tile.querySelector("[data-dupe-hide]").checked = on;
+        const status = $("[data-dupe-status]");
+        status.className = "status";
+        status.textContent = "Saving";
+        await saveNow(section, save);
+        const cardStatus = $("[data-status]", section);
+        if (cardStatus.classList.contains("error")) {
+          status.className = "status error";
+          status.textContent = cardStatus.textContent;
+          return;
+        }
+        status.className = "status saved";
+        status.textContent = on ? "Hidden" : "Shown";
+        const group = dupeGroups().find((g) => g.reg === dupeTail);
+        if (group) $("[data-dupe-summary]").textContent = dupeSummary(group);
+      }
+
+      async function checkDupe() {
+        const group = dupeGroups().find((g) => g.reg === dupeTail);
+        if (!group) return;
+        // Every hide on screen is on disk before the tail is called done.
+        await flushSaves();
+        const res = await fetch("/api/duplicates/check", {
+          method: "POST",
+          body: JSON.stringify({ tail: group.reg, slugs: group.slugs }),
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          const status = $("[data-dupe-status]");
+          status.className = "status error";
+          status.textContent = body.error ?? "Could not save";
+          return;
+        }
+        REVIEWS = body.reviews;
+        // Off the list now, so whatever was next has moved into this slot.
+        // With checked ones included it stays, and the next one is one along.
+        if ($("[data-dupe-all]").checked) moveDupe(1);
+        else {
+          dupeTail = null;
+          renderDupes();
+          window.scrollTo({ top: 0 });
+        }
+        updateDupeCount();
+        refreshStatus();
+      }
+
+      async function uncheckDupe() {
+        const res = await fetch("/api/duplicates/uncheck", {
+          method: "POST",
+          body: JSON.stringify({ tail: dupeTail }),
+        });
+        const body = await res.json();
+        if (!res.ok) return;
+        REVIEWS = body.reviews;
+        renderDupes();
+        updateDupeCount();
+        refreshStatus();
+      }
+
+      $("[data-dupe-prev]").addEventListener("click", () => moveDupe(-1));
+      $("[data-dupe-next]").addEventListener("click", () => moveDupe(1));
+      $("[data-dupe-all]").addEventListener("change", renderDupes);
+
+      $("#dupe-group").addEventListener("change", (event) => {
+        const box = event.target.closest("[data-dupe-hide]");
+        if (box) setHidden(box.closest(".dupe-tile"), box.checked);
+      });
+
+      $("#dupe-group").addEventListener("click", (event) => {
+        if (event.target.closest("[data-dupe-check]")) return checkDupe();
+        if (event.target.closest("[data-dupe-uncheck]")) return uncheckDupe();
+        const img = event.target.closest("[data-zoom]");
+        if (img) return openZoom(img.closest(".dupe-tile"));
+        if (event.target.closest("[data-dupe-edit]")) {
+          const slug = event.target.closest(".dupe-tile").dataset.slug;
+          document.querySelector('.tab[data-tab="photos"]').click();
+          $("#find").value = slug;
+          $("#find-dupes").checked = false;
+          applyFind();
+          cardFor(slug)?.scrollIntoView({ block: "center" });
+        }
+      });
+
+      // Full size, one at a time, and the arrows step through this tail.
+      let zoomed = null;
+      function openZoom(tile) {
+        zoomed = tile;
+        const tiles = [...document.querySelectorAll("#dupe-group .dupe-tile")];
+        $("#zoom img").src = `/img/${tile.dataset.slug}.jpg`;
+        $("[data-zoom-caption]").textContent =
+          `${tiles.indexOf(tile) + 1} of ${tiles.length} / ${tile.dataset.slug}` +
+          (tile.hasAttribute("data-hidden") ? " / hidden" : "");
+        $("#zoom").hidden = false;
+      }
+      function closeZoom() {
+        zoomed = null;
+        $("#zoom").hidden = true;
+        $("#zoom img").removeAttribute("src");
+      }
+      $("#zoom").addEventListener("click", closeZoom);
+
+      document.addEventListener("keydown", (event) => {
+        if ($("#panel-dupes").hidden) return;
+        if (event.target.closest?.("input, textarea, select") && event.target.type !== "checkbox") return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        const tiles = [...document.querySelectorAll("#dupe-group .dupe-tile")];
+
+        if (zoomed) {
+          if (event.key === "Escape") closeZoom();
+          else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            const i = tiles.indexOf(zoomed) + (event.key === "ArrowRight" ? 1 : -1);
+            openZoom(tiles[(i + tiles.length) % tiles.length]);
+          } else return;
+          event.preventDefault();
+          return;
+        }
+
+        if (event.key === "ArrowRight") moveDupe(1);
+        else if (event.key === "ArrowLeft") moveDupe(-1);
+        else if (/^[1-9]$/.test(event.key) && tiles[Number(event.key) - 1]) {
+          const tile = tiles[Number(event.key) - 1];
+          setHidden(tile, !tile.hasAttribute("data-hidden"));
+        } else return;
+        event.preventDefault();
+      });
+
       // --- tabs ---------------------------------------------------------------
       for (const tab of document.querySelectorAll(".tab")) {
         tab.addEventListener("click", () => {
@@ -2422,6 +2807,7 @@
             other.setAttribute("aria-pressed", String(on));
             $(`#panel-${other.dataset.tab}`).hidden = !on;
           }
+          if (tab.dataset.tab === "dupes") renderDupes();
         });
       }
 
@@ -2611,7 +2997,8 @@
 
         // Anything still being typed on this card would otherwise be saved
         // into a record that has just been moved away, and fail.
-        clearTimeout(saveTimers.get(section));
+        // The map holds { saver, timer }, so it is the timer that is cleared.
+        clearTimeout(saveTimers.get(section)?.timer);
         saveTimers.delete(section);
 
         const button = $("[data-remove-photo]", section);
