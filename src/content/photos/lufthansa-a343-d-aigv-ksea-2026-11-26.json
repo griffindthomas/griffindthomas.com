@@ -5,8 +5,12 @@
   "registration": "D-AIGV",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Lufthansa's Star Alliance livery.",
+  "tags": [
+    "airliner",
+    "widebody",
+    "special-livery"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
