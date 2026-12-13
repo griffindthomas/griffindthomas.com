@@ -1,0 +1,33 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Delta",
+  "registration": "N856DN",
+  "airport": "KLAX",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-10T11:29:16",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-b739-n856dn-klax-2026-12-10.jpg",
+  "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdMoR3ACnGQhJNmPukTe31yAAA/os8C55VEXS1UtPWIx2Fe3d5YdFqT6RoWV+6yLzs7i+QAUFjCn0KEyf3du2WL2r5TecaSr1q6hPkdj44c+Z7xXapgE/ugAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 400,
+    "aperture": 8,
+    "shutter": "1/5000",
+    "iso": 800,
+    "rawDate": "2026:12:10 11:29:16"
+  },
+  "source": {
+    "file": "Delta_B739_N856DN_KLAX_2026-12-10.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 14356689,
+    "originalLongEdge": 5818
+  }
+}

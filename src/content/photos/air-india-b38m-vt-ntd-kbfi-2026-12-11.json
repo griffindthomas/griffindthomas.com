@@ -1,0 +1,33 @@
+{
+  "aircraft": "Boeing 737 MAX 8",
+  "typeCode": "B38M",
+  "operator": "Air India",
+  "registration": "VT-NTD",
+  "airport": "KBFI",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-11T15:12:24",
+  "timezone": "America/Los_Angeles",
+  "image": "./air-india-b38m-vt-ntd-kbfi-2026-12-11.jpg",
+  "lqip": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYwCdIKtJ/gI6HNzCXT/uWxmAAP6RtzZaduiVoHJCbeE/MpB/i3U3q5fjDSVVJReR9UJELakfD6M/+K7NJS9xSNGNeeOIiCrDGutmUIV/JCj8g9+zrSXJxGnl92yljDLc9wxudpMTeiynvdO/pUhZothLQJMJCAZhHWDIDIQAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 800,
+    "rawDate": "2026:12:11 15:12:24"
+  },
+  "source": {
+    "file": "Air-India_B38M_VT-NTD_KBFI_2026-12-11.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 17615532,
+    "originalLongEdge": 6103
+  }
+}

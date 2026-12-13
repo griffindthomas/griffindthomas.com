@@ -1,0 +1,33 @@
+{
+  "aircraft": "Airbus A321-200",
+  "typeCode": "A321",
+  "operator": "Jetblue",
+  "registration": "N99IJT",
+  "airport": "KLAX",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-10T11:33:14",
+  "timezone": "America/Los_Angeles",
+  "image": "./jetblue-a321-n99ijt-klax-2026-12-10.jpg",
+  "lqip": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdAywBYSG6fgmLVA4/AAD9aFUZLL928e4ZBRsOTI329mCG2dQvVw62aPdHl3HPwrD98ZHgV6rFne6j1C9KEJSBB3FE84Yrk3w9g+8MoaA0nlH+AbUQqHoY7W/nCJ7rHCkr3WkAWsTQLRitzstPx1zIqFozzF2N7qUhrS7FtKsENphSCEMafS2SAAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 325,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 250,
+    "rawDate": "2026:12:10 11:33:14"
+  },
+  "source": {
+    "file": "Jetblue_A321_N99IJT_KLAX_2026-12-10.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 19225924,
+    "originalLongEdge": 6689
+  }
+}

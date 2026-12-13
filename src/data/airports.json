@@ -46,5 +46,13 @@
     "city": "Glendale, Arizona",
     "lat": 33.535,
     "lon": -112.383
+  },
+  "KLAX": {
+    "icao": "KLAX",
+    "iata": "LAX",
+    "name": "Los Angeles International Airport",
+    "city": "Los Angeles, California",
+    "lat": 33.9425,
+    "lon": -118.408
   }
 }
