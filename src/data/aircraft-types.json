@@ -8967,8 +8967,8 @@
     ],
     "name": "A340",
     "drawn": "A340-200",
-    "span": 117.8,
-    "length": 129.5,
+    "span": 195,
+    "length": 198,
     "shape": {
       "family": "jet",
       "sweep": 25,
