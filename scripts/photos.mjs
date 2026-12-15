@@ -180,9 +180,16 @@ async function encodeDerivative(srcPath, jpegPath) {
  * that were already recorded is a loss with nothing gained. `rawDate` is
  * deliberately NOT inherited: it identifies the frame, resolveSlug leans on
  * it to tell two photographs apart, and an inherited one would make a
- * different aeroplane look like the same one.
+ * different aeroplane look like the same one. `subSec` is not inherited
+ * either, for the same reason.
+ *
+ * `subSec` is SubSecTimeOriginal exactly as the camera wrote it ("62", "03",
+ * "604"), kept as text so a leading zero survives. `rawDate` is only to the
+ * second, and a burst puts several frames in one second, so the two together
+ * are what tell one frame from its neighbours. The darktable toolkit reads it
+ * to send a re-export back to the photo it already is.
  */
-function exifBlock(ex, rawDate, previous) {
+function exifBlock(ex, rawDate, previous, subSec) {
   const keep = (value, was) =>
     value === '' || value === null || value === undefined ? (was ?? value) : value;
   return {
@@ -193,6 +200,22 @@ function exifBlock(ex, rawDate, previous) {
     shutter: keep(shutterString(ex.ExposureTime), previous?.shutter),
     iso: keep(ex.ISO ?? null, previous?.iso),
     rawDate: String(rawDate ?? ''),
+    subSec: String(subSec ?? '').trim(),
+  };
+}
+
+/**
+ * Capture time off a file: `rawDate` to the second, and the hundredths that
+ * go with it. The hundredths belong to DateTimeOriginal, so a file dated only
+ * by CreateDate gets none rather than ones from a different clock reading.
+ */
+async function readCaptureTime(file) {
+  const raw = await exifr
+    .parse(file, { pick: ['DateTimeOriginal', 'SubSecTimeOriginal', 'CreateDate'], reviveValues: false })
+    .catch(() => ({}));
+  return {
+    rawDate: raw?.DateTimeOriginal ?? raw?.CreateDate ?? '',
+    subSec: raw?.DateTimeOriginal ? (raw?.SubSecTimeOriginal ?? '') : '',
   };
 }
 
@@ -355,14 +378,11 @@ export async function importOne(candidate, { force = false, library = LIBRARY, c
 
   // Read first. Which slug this photo may have depends on when it was taken,
   // so the EXIF has to be in hand before any path is decided.
-  const [full, raw] = await Promise.all([
+  const [full, { rawDate, subSec }] = await Promise.all([
     exifr.parse(candidate.full, { tiff: true, exif: true, gps: true }).catch(() => ({})),
-    exifr
-      .parse(candidate.full, { pick: ['DateTimeOriginal', 'CreateDate'], reviveValues: false })
-      .catch(() => ({})),
+    readCaptureTime(candidate.full),
   ]);
   const ex = full ?? {};
-  const rawDate = raw?.DateTimeOriginal ?? raw?.CreateDate ?? '';
 
   // A file that has been imported before goes back to the record it became,
   // whatever its name would resolve to now. Two cases need this. Burst frames
@@ -438,7 +458,7 @@ export async function importOne(candidate, { force = false, library = LIBRARY, c
   const derived = {
     image: `./${jpegName}`,
     lqip,
-    exif: exifBlock(ex, rawDate, existing?.exif),
+    exif: exifBlock(ex, rawDate, existing?.exif, subSec),
     source: {
       file: candidate.file,
       width: stored.width,
@@ -617,14 +637,11 @@ export async function replaceImage({ slug, srcPath }) {
   const jpegPath = path.join(LIBRARY, `${slug}.jpg`);
   const lqip = await encodeDerivative(inboxPath, jpegPath);
 
-  const [full, raw] = await Promise.all([
+  const [full, { rawDate, subSec }] = await Promise.all([
     exifr.parse(inboxPath, { tiff: true, exif: true, gps: true }).catch(() => ({})),
-    exifr
-      .parse(inboxPath, { pick: ['DateTimeOriginal', 'CreateDate'], reviveValues: false })
-      .catch(() => ({})),
+    readCaptureTime(inboxPath),
   ]);
   const ex = full ?? {};
-  const rawDate = raw?.DateTimeOriginal ?? raw?.CreateDate ?? '';
 
   const stored = await sharp(jpegPath).metadata();
   const srcMeta = await sharp(inboxPath).metadata();
@@ -633,7 +650,7 @@ export async function replaceImage({ slug, srcPath }) {
     ...existing,
     image: `./${slug}.jpg`,
     lqip,
-    exif: exifBlock(ex, rawDate, existing?.exif),
+    exif: exifBlock(ex, rawDate, existing?.exif, subSec),
     source: {
       file: path.basename(sourceName),
       width: stored.width,

@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 320,
-    "rawDate": "2026:11:28 12:28:30"
+    "rawDate": "2026:11:28 12:28:30",
+    "subSec": "04"
   },
   "source": {
     "file": "Delta_A359_N515DN_KSEA_2026-11-28.jpg",

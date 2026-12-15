@@ -25,7 +25,8 @@
     "aperture": 8,
     "shutter": "1/2000",
     "iso": 1250,
-    "rawDate": "2026:11:26 15:25:36"
+    "rawDate": "2026:11:26 15:25:36",
+    "subSec": "09"
   },
   "source": {
     "file": "Lufthansa_A343_D-AIGV_KSEA_2026-11-26.jpg",

@@ -21,7 +21,8 @@
     "aperture": 8,
     "shutter": "1/5000",
     "iso": 800,
-    "rawDate": "2026:12:10 11:29:16"
+    "rawDate": "2026:12:10 11:29:16",
+    "subSec": "10"
   },
   "source": {
     "file": "Delta_B739_N856DN_KLAX_2026-12-10.jpg",

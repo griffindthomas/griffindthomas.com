@@ -25,7 +25,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 200,
-    "rawDate": "2026:11:12 13:51:02"
+    "rawDate": "2026:11:12 13:51:02",
+    "subSec": "98"
   },
   "source": {
     "file": "Alaska_B738_N565AS_KPHX_2026-11-12.jpg",

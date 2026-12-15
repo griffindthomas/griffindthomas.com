@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/2000",
     "iso": 640,
-    "rawDate": "2026:11:28 11:57:16"
+    "rawDate": "2026:11:28 11:57:16",
+    "subSec": "14"
   },
   "source": {
     "file": "Delta_A223_N302DU_KSEA_2026-11-28.jpg",

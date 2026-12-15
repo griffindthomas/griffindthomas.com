@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 400,
-    "rawDate": "2026:11:28 11:41:09"
+    "rawDate": "2026:11:28 11:41:09",
+    "subSec": "80"
   },
   "source": {
     "file": "Delta_A223_N324DU_KSEA_2026-11-28.jpg",

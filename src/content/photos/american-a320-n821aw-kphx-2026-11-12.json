@@ -24,7 +24,8 @@
     "aperture": 7.1,
     "shutter": "1/1250",
     "iso": 200,
-    "rawDate": "2026:11:12 13:17:15"
+    "rawDate": "2026:11:12 13:17:15",
+    "subSec": "74"
   },
   "source": {
     "file": "American_A320_N821AW_KPHX_2026-11-12.jpg",

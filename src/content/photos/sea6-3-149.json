@@ -24,7 +24,8 @@
     "aperture": 11,
     "shutter": "1/800",
     "iso": 250,
-    "rawDate": "2026:07:03 16:55:09"
+    "rawDate": "2026:07:03 16:55:09",
+    "subSec": "53"
   },
   "source": {
     "file": "SEA6-3_149.jpg",

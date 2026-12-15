@@ -24,7 +24,8 @@
     "aperture": 9,
     "shutter": "1/640",
     "iso": 400,
-    "rawDate": "2022:05:29 13:07:19"
+    "rawDate": "2022:05:29 13:07:19",
+    "subSec": "8"
   },
   "source": {
     "file": "052922-18.jpg",

@@ -21,7 +21,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 800,
-    "rawDate": "2026:12:11 15:12:24"
+    "rawDate": "2026:12:11 15:12:24",
+    "subSec": "97"
   },
   "source": {
     "file": "Air-India_B38M_VT-NTD_KBFI_2026-12-11.jpg",

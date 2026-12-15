@@ -80,6 +80,11 @@ const photos = defineCollection({
           iso: z.number().nullable().default(null),
           /** Raw EXIF timestamp, unconverted. Kept for auditing `shotAt`. */
           rawDate: z.string().default(""),
+          /**
+           * SubSecTimeOriginal as written ("62", "03"): the fraction of the
+           * second `rawDate` stops at. Tells burst frames apart.
+           */
+          subSec: z.string().default(""),
         })
         .prefault({}),
       source: z

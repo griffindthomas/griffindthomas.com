@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 640,
-    "rawDate": "2026:11:26 15:16:42"
+    "rawDate": "2026:11:26 15:16:42",
+    "subSec": "32"
   },
   "source": {
     "file": "Delta_332_N856NW_KSEA_2026-11-26.jpg",

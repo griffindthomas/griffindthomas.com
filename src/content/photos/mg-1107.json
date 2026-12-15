@@ -25,7 +25,8 @@
     "aperture": 11,
     "shutter": "1/400",
     "iso": 320,
-    "rawDate": "2026:08:02 12:20:41"
+    "rawDate": "2026:08:02 12:20:41",
+    "subSec": "33"
   },
   "source": {
     "file": "_MG_1107.jpg",

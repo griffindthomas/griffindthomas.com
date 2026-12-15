@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 320,
-    "rawDate": "2026:11:28 12:01:48"
+    "rawDate": "2026:11:28 12:01:48",
+    "subSec": "50"
   },
   "source": {
     "file": "Delta_B739_N395DN_KSEA_2026-11-28.jpg",

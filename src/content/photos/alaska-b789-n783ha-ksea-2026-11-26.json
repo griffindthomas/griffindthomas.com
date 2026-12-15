@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 1000,
-    "rawDate": "2026:11:26 15:41:02"
+    "rawDate": "2026:11:26 15:41:02",
+    "subSec": "36"
   },
   "source": {
     "file": "Alaska_B789_N783HA_KSEA_2026-11-26.jpg",

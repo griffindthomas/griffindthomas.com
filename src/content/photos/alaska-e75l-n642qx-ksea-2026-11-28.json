@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 400,
-    "rawDate": "2026:11:28 11:43:16"
+    "rawDate": "2026:11:28 11:43:16",
+    "subSec": "23"
   },
   "source": {
     "file": "Alaska_E75L_N642QX_KSEA_2026-11-28.jpg",

@@ -25,7 +25,8 @@
     "aperture": 2.8,
     "shutter": "1/1250",
     "iso": 25,
-    "rawDate": "2026:10:13 14:08:04"
+    "rawDate": "2026:10:13 14:08:04",
+    "subSec": "944"
   },
   "source": {
     "file": "APC_0006.jpg",

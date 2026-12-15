@@ -24,7 +24,8 @@
     "aperture": 1.8,
     "shutter": "1/10000",
     "iso": 80,
-    "rawDate": "2026:10:13 13:09:40"
+    "rawDate": "2026:10:13 13:09:40",
+    "subSec": "755"
   },
   "source": {
     "file": "IMG_1218.jpg",

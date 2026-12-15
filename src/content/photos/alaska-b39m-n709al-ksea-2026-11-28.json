@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 400,
-    "rawDate": "2026:11:28 12:14:41"
+    "rawDate": "2026:11:28 12:14:41",
+    "subSec": "85"
   },
   "source": {
     "file": "Alaska_B39M_N709AL_KSEA_2026-11-28.jpg",

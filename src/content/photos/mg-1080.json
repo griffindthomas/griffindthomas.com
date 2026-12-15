@@ -24,7 +24,8 @@
     "aperture": 11,
     "shutter": "1/320",
     "iso": 160,
-    "rawDate": "2026:08:02 12:08:24"
+    "rawDate": "2026:08:02 12:08:24",
+    "subSec": "02"
   },
   "source": {
     "file": "_MG_1080.jpg",

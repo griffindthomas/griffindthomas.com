@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 400,
-    "rawDate": "2026:11:28 11:45:35"
+    "rawDate": "2026:11:28 11:45:35",
+    "subSec": "15"
   },
   "source": {
     "file": "Alaska_B739_N288AK_KSEA_2026-11-28.jpg",

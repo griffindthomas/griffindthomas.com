@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 100,
-    "rawDate": "2026:11:12 13:10:29"
+    "rawDate": "2026:11:12 13:10:29",
+    "subSec": "62"
   },
   "source": {
     "file": "United_A21N_N14554_KPHX_2026-11-12.jpg",

@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 800,
-    "rawDate": "2026:11:26 15:59:07"
+    "rawDate": "2026:11:26 15:59:07",
+    "subSec": "48"
   },
   "source": {
     "file": "Icelandair_B38M_TF-ICG_KSEA_2026-11-26.jpg",

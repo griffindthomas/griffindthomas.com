@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 250,
-    "rawDate": "2026:11:12 13:53:33"
+    "rawDate": "2026:11:12 13:53:33",
+    "subSec": "10"
   },
   "source": {
     "file": "Air-Canada_B38M_C-FSOI_KPHX_2026-11-12.jpg",

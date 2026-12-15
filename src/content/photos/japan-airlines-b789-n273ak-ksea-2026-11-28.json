@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/2000",
     "iso": 800,
-    "rawDate": "2026:11:28 11:55:12"
+    "rawDate": "2026:11:28 11:55:12",
+    "subSec": "20"
   },
   "source": {
     "file": "Japan-Airlines_B789_N273AK_KSEA_2026-11-28.jpg",

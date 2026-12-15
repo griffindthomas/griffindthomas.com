@@ -25,7 +25,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 320,
-    "rawDate": "2026:11:28 12:10:17"
+    "rawDate": "2026:11:28 12:10:17",
+    "subSec": "35"
   },
   "source": {
     "file": "United_B739_N76522_KSEA_2026-11-28.jpg",

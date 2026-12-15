@@ -24,7 +24,8 @@
     "aperture": 2.8,
     "shutter": "1/500",
     "iso": 50,
-    "rawDate": "2026:10:10 18:00:33"
+    "rawDate": "2026:10:10 18:00:33",
+    "subSec": "056"
   },
   "source": {
     "file": "IMG_0972.jpg",

@@ -24,7 +24,8 @@
     "aperture": 2.8,
     "shutter": "1/2000",
     "iso": 64,
-    "rawDate": "2026:10:13 13:41:02"
+    "rawDate": "2026:10:13 13:41:02",
+    "subSec": "442"
   },
   "source": {
     "file": "IMG_1296.jpg",

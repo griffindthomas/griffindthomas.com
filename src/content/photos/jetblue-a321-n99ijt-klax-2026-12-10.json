@@ -21,7 +21,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 250,
-    "rawDate": "2026:12:10 11:33:14"
+    "rawDate": "2026:12:10 11:33:14",
+    "subSec": "93"
   },
   "source": {
     "file": "Jetblue_A321_N99IJT_KLAX_2026-12-10.jpg",

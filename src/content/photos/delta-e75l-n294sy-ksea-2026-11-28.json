@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 500,
-    "rawDate": "2026:11:28 12:34:49"
+    "rawDate": "2026:11:28 12:34:49",
+    "subSec": "18"
   },
   "source": {
     "file": "Delta_E75L_N294SY_KSEA_2026-11-28.jpg",

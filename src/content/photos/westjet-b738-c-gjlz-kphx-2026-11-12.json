@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1000",
     "iso": 100,
-    "rawDate": "2026:11:12 13:11:04"
+    "rawDate": "2026:11:12 13:11:04",
+    "subSec": "21"
   },
   "source": {
     "file": "Westjet_B738_C-GJLZ_KPHX_2026-11-12.jpg",

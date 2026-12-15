@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 320,
-    "rawDate": "2026:11:28 11:51:49"
+    "rawDate": "2026:11:28 11:51:49",
+    "subSec": "77"
   },
   "source": {
     "file": "British-Airways_B789_G-ZBKK_KSEA_2026-11-28.jpg",

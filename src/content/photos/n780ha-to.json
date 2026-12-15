@@ -24,7 +24,8 @@
     "aperture": 2.8,
     "shutter": "1/500",
     "iso": 20,
-    "rawDate": "2026:10:10 17:53:09"
+    "rawDate": "2026:10:10 17:53:09",
+    "subSec": "708"
   },
   "source": {
     "file": "N780HA-TO.jpg",

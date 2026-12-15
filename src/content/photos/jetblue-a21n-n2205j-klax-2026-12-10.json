@@ -21,7 +21,8 @@
     "aperture": 8,
     "shutter": "1/1600",
     "iso": 320,
-    "rawDate": "2026:12:10 11:44:45"
+    "rawDate": "2026:12:10 11:44:45",
+    "subSec": "66"
   },
   "source": {
     "file": "Jetblue_A21N_N2205J_KLAX_2026-12-10.jpg",

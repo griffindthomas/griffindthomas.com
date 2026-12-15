@@ -24,7 +24,8 @@
     "aperture": 2.8,
     "shutter": "1/500",
     "iso": 12,
-    "rawDate": "2026:10:10 17:38:34"
+    "rawDate": "2026:10:10 17:38:34",
+    "subSec": "13"
   },
   "source": {
     "file": "IMG_0669.jpg",

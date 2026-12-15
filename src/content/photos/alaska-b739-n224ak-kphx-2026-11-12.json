@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 100,
-    "rawDate": "2026:11:12 13:02:03"
+    "rawDate": "2026:11:12 13:02:03",
+    "subSec": "97"
   },
   "source": {
     "file": "Alaska_B739_N224AK_KPHX_2026-11-12.jpg",

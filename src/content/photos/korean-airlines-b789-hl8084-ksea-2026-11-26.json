@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 640,
-    "rawDate": "2026:11:26 15:07:27"
+    "rawDate": "2026:11:26 15:07:27",
+    "subSec": "66"
   },
   "source": {
     "file": "Korean-Airlines_B789_HL8084_KSEA_2026-11-26.jpg",

@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 500,
-    "rawDate": "2026:11:26 15:04:26"
+    "rawDate": "2026:11:26 15:04:26",
+    "subSec": "45"
   },
   "source": {
     "file": "Delta_A21N_N531DA_KSEA_2026-11-26.jpg",

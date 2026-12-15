@@ -24,7 +24,8 @@
     "aperture": 2.8,
     "shutter": "1/500",
     "iso": 25,
-    "rawDate": "2026:10:10 17:43:12"
+    "rawDate": "2026:10:10 17:43:12",
+    "subSec": "413"
   },
   "source": {
     "file": "IMG_0733.jpg",

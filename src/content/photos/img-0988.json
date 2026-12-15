@@ -24,7 +24,8 @@
     "aperture": 2.8,
     "shutter": "1/400",
     "iso": 50,
-    "rawDate": "2026:10:10 18:01:45"
+    "rawDate": "2026:10:10 18:01:45",
+    "subSec": "302"
   },
   "source": {
     "file": "IMG_0988.jpg",

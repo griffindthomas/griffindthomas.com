@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 400,
-    "rawDate": "2026:11:28 11:38:03"
+    "rawDate": "2026:11:28 11:38:03",
+    "subSec": "31"
   },
   "source": {
     "file": "Frontier_A21N_N609FR_KSEA_2026-11-28_3.jpg",

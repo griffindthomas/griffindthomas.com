@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 400,
-    "rawDate": "2026:11:28 12:43:46"
+    "rawDate": "2026:11:28 12:43:46",
+    "subSec": "97"
   },
   "source": {
     "file": "American_E75L_N280NN_KSEA_2026-11-28.jpg",

@@ -23,7 +23,8 @@
     "aperture": 8,
     "shutter": "1/320",
     "iso": 160,
-    "rawDate": "2026:11:10 16:23:37"
+    "rawDate": "2026:11:10 16:23:37",
+    "subSec": "78"
   },
   "source": {
     "file": "C130-9533.jpg",

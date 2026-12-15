@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 320,
-    "rawDate": "2026:11:28 12:35:52"
+    "rawDate": "2026:11:28 12:35:52",
+    "subSec": "61"
   },
   "source": {
     "file": "Delta_A359_N508DN_KSEA_2026-11-28.jpg",

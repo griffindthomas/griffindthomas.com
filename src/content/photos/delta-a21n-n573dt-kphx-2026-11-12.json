@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 100,
-    "rawDate": "2026:11:12 13:07:31"
+    "rawDate": "2026:11:12 13:07:31",
+    "subSec": "93"
   },
   "source": {
     "file": "Delta_A21N_N573DT_KPHX_2026-11-12.jpg",

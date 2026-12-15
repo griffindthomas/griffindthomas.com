@@ -24,7 +24,8 @@
     "aperture": 2.8,
     "shutter": "1/640",
     "iso": 20,
-    "rawDate": "2026:10:10 17:06:35"
+    "rawDate": "2026:10:10 17:06:35",
+    "subSec": "694"
   },
   "source": {
     "file": "IMG_0531.jpg",

@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/2000",
     "iso": 2000,
-    "rawDate": "2026:11:26 15:50:36"
+    "rawDate": "2026:11:26 15:50:36",
+    "subSec": "42"
   },
   "source": {
     "file": "Starlux_A359_B-58505_KSEA_2026-11-26.jpg",

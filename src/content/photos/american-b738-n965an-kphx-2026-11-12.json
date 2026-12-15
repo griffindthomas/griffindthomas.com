@@ -24,7 +24,8 @@
     "aperture": 8,
     "shutter": "1/1250",
     "iso": 100,
-    "rawDate": "2026:11:12 13:02:41"
+    "rawDate": "2026:11:12 13:02:41",
+    "subSec": "03"
   },
   "source": {
     "file": "American_B738_N965AN_KPHX_2026-11-12.jpg",
