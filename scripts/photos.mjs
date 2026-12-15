@@ -476,8 +476,10 @@ export async function importOne(candidate, { force = false, library = LIBRARY, c
 
   // Said once, when the separate record is made, not on every run after.
   if (collidedWith && !existing) {
-    const when = fraction(subSec) === null ? String(rawDate) : `${rawDate}.${String(subSec).trim()}`;
-    notes.push(`${collidedWith} is already a different photograph, so this one (taken ${when}) was filed as ${slug}.`);
+    notes.push(
+      `${collidedWith} is already a different photograph, so this one ` +
+        `(taken ${captureLabel(rawDate, subSec)}) was filed as ${slug}.`,
+    );
   }
 
   // What the Lightroom plugin wrote, for a photo nobody has filled in yet.
@@ -589,24 +591,54 @@ export async function importOne(candidate, { force = false, library = LIBRARY, c
   };
 }
 
+/** "2026:11:12 13:10:29.62", or to the second when there are no hundredths. */
+const captureLabel = (rawDate, subSec) =>
+  fraction(subSec) === null ? String(rawDate ?? '') : `${rawDate}.${String(subSec).trim()}`;
+
+/**
+ * Why a file may not replace this photo's image, or '' when it may.
+ *
+ * The same second with different hundredths is another frame of the same
+ * burst. That is never a re-crop of this photo, and swapping it in would turn
+ * this photo into a second copy of a frame that may already be a photo of its
+ * own. So it is refused outright rather than warned about, the same rule the
+ * importer follows. The way to put that frame on the site is to import it,
+ * where it becomes a photo of its own.
+ *
+ * A different second is not covered here: that still gets the warning it
+ * always did. Neither is a file or a record with no hundredths, which cannot
+ * be told apart from this frame.
+ */
+function burstRefusal(record, rawDate, subSec) {
+  const was = String(record?.exif?.rawDate ?? '').trim();
+  if (!was || was !== String(rawDate ?? '').trim() || sameFrame(record.exif, rawDate, subSec)) return '';
+  return (
+    `Taken ${captureLabel(rawDate, subSec)}, but this photo was taken ` +
+    `${captureLabel(was, record.exif.subSec)}: another frame of the same burst, not this one. ` +
+    'Nothing was changed. To put it on the site, drop it outside the cards to import it as a photo of its own.'
+  );
+}
+
 /**
  * What a candidate replacement is, before anything is written.
  *
  * Everything here is a question the person dropping the file should get to
  * answer first, so none of it writes: it reads the new file, reads the record
- * it would land on, and reports what does not line up.
+ * it would land on, and reports what does not line up. The one thing it does
+ * not ask about is a neighbouring burst frame, which is refused (burstRefusal).
  */
-export async function inspectReplacement({ slug, srcPath }) {
-  const jsonPath = path.join(LIBRARY, `${slug}.json`);
+export async function inspectReplacement({ slug, srcPath, library = LIBRARY, inbox = INBOX }) {
+  const jsonPath = path.join(library, `${slug}.json`);
   if (!fs.existsSync(jsonPath)) return { error: `No photo called ${slug}` };
   const existing = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
 
   const meta = await sharp(srcPath).metadata();
-  const raw = await exifr
-    .parse(srcPath, { pick: ['DateTimeOriginal', 'CreateDate'], reviveValues: false })
-    .catch(() => ({}));
-  const rawDate = String(raw?.DateTimeOriginal ?? raw?.CreateDate ?? '');
+  const incoming = await readCaptureTime(srcPath);
+  const rawDate = String(incoming.rawDate ?? '');
   const was = String(existing?.exif?.rawDate ?? '');
+
+  const refusal = burstRefusal(existing, rawDate, incoming.subSec);
+  if (refusal) return { error: refusal };
 
   const warnings = [];
 
@@ -642,19 +674,42 @@ export async function inspectReplacement({ slug, srcPath }) {
    * would outrank the re-crop and undo it on the next run.
    */
   const sourceName = existing?.source?.file ?? '';
+
+  // The inbox file this photo came from is overwritten by the replacement,
+  // unless it has since become a different photograph's (a burst neighbour
+  // exported under the same name, or another camera's IMG_0878). Then it is
+  // left alone, and saying so is the honest version of "kept in step".
+  const ownCopy = sourceName ? path.join(inbox, path.basename(sourceName)) : '';
+  if (ownCopy && fs.existsSync(ownCopy)) {
+    const there = await readCaptureTime(ownCopy);
+    if (!sameFrame(existing.exif, there.rawDate, there.subSec)) {
+      warnings.push({
+        kind: 'inbox',
+        text:
+          `${sourceName} in the inbox is a different photograph (taken ${captureLabel(there.rawDate, there.subSec)}), ` +
+          "so it is left as it is. This photo's new image will not have a copy in the inbox.",
+      });
+    }
+  }
+
   // Grouped exactly as pickBestCopies groups, so a burst frame sharing the
   // name is not mistaken for a leftover copy of this one.
   const plugin = Boolean(pluginStem(sourceName));
   const key = sourceName ? groupKey(sourceName, plugin ? await captureInstant(srcPath) : '') : '';
-  if (key && fs.existsSync(INBOX)) {
+  if (key && fs.existsSync(inbox)) {
     const siblings = [];
-    for (const f of fs.readdirSync(INBOX)) {
+    for (const f of fs.readdirSync(inbox)) {
       if (!/\.(jpe?g|png|tiff?|webp)$/i.test(f) || f === sourceName) continue;
-      const instant = plugin && pluginStem(f) ? await captureInstant(path.join(INBOX, f)) : '';
+      const instant = plugin && pluginStem(f) ? await captureInstant(path.join(inbox, f)) : '';
       if (groupKey(f, instant) === key) siblings.push(f);
     }
     for (const f of siblings) {
-      const m = await sharp(path.join(INBOX, f)).metadata().catch(() => null);
+      // Only a copy of this photo or of the new file is a leftover. Another
+      // frame that shares a camera name is a photograph of its own, and
+      // "remove it first" would be advice to remove that.
+      const t = await readCaptureTime(path.join(inbox, f));
+      if (!sameFrame(existing.exif, t.rawDate, t.subSec) && !sameFrame(incoming, t.rawDate, t.subSec)) continue;
+      const m = await sharp(path.join(inbox, f)).metadata().catch(() => null);
       if (m && m.width * m.height > meta.width * meta.height) {
         warnings.push({
           kind: 'inbox',
@@ -688,29 +743,44 @@ export async function inspectReplacement({ slug, srcPath }) {
  * The previous image stays in git history, which is where it is recoverable
  * from. Nothing is left behind on disk under another name.
  */
-export async function replaceImage({ slug, srcPath }) {
-  const jsonPath = path.join(LIBRARY, `${slug}.json`);
+export async function replaceImage({ slug, srcPath, library = LIBRARY, inbox = INBOX }) {
+  const jsonPath = path.join(library, `${slug}.json`);
   if (!fs.existsSync(jsonPath)) throw new Error(`No photo called ${slug}`);
   const existing = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
 
+  // Checked again here and not only when the file was dropped: a page left
+  // open can commit a drop that was staged before the record changed.
+  const incoming = await readCaptureTime(srcPath);
+  const refusal = burstRefusal(existing, incoming.rawDate, incoming.subSec);
+  if (refusal) throw new Error(refusal);
+
   // Keep the inbox in step. Named for the file it stands in for, so the group
   // pickBestCopies builds is unchanged and the slug it resolves to is too.
+  // Only ever over this photo's own copy, though: a file of that name that is
+  // now a different photograph's (see inspectReplacement) is not touched, and
+  // the image is read straight from the dropped file instead.
   const sourceName = existing?.source?.file || `${slug}.jpg`;
-  fs.mkdirSync(INBOX, { recursive: true });
-  const inboxPath = path.join(INBOX, path.basename(sourceName));
-  fs.copyFileSync(srcPath, inboxPath);
+  fs.mkdirSync(inbox, { recursive: true });
+  const inboxPath = path.join(inbox, path.basename(sourceName));
+  let ownCopy = true;
+  if (fs.existsSync(inboxPath)) {
+    const there = await readCaptureTime(inboxPath);
+    ownCopy = sameFrame(existing.exif, there.rawDate, there.subSec);
+  }
+  if (ownCopy) fs.copyFileSync(srcPath, inboxPath);
+  const readFrom = ownCopy ? inboxPath : srcPath;
 
-  const jpegPath = path.join(LIBRARY, `${slug}.jpg`);
-  const lqip = await encodeDerivative(inboxPath, jpegPath);
+  const jpegPath = path.join(library, `${slug}.jpg`);
+  const lqip = await encodeDerivative(readFrom, jpegPath);
 
   const [full, { rawDate, subSec }] = await Promise.all([
-    exifr.parse(inboxPath, { tiff: true, exif: true, gps: true }).catch(() => ({})),
-    readCaptureTime(inboxPath),
+    exifr.parse(readFrom, { tiff: true, exif: true, gps: true }).catch(() => ({})),
+    readCaptureTime(readFrom),
   ]);
   const ex = full ?? {};
 
   const stored = await sharp(jpegPath).metadata();
-  const srcMeta = await sharp(inboxPath).metadata();
+  const srcMeta = await sharp(readFrom).metadata();
 
   const updated = {
     ...existing,
@@ -721,13 +791,13 @@ export async function replaceImage({ slug, srcPath }) {
       file: path.basename(sourceName),
       width: stored.width,
       height: stored.height,
-      bytes: fs.statSync(inboxPath).size,
+      bytes: fs.statSync(readFrom).size,
       originalLongEdge: Math.max(srcMeta.width ?? 0, srcMeta.height ?? 0),
     },
   };
 
   fs.writeFileSync(jsonPath, `${JSON.stringify(updated, null, 2)}\n`);
-  return { slug, entry: updated, inboxPath };
+  return { slug, entry: updated, inboxPath: ownCopy ? inboxPath : null };
 }
 
 /** Where deleted photos go. Inside the repo's .cache, which git ignores. */
@@ -741,10 +811,13 @@ const IMAGE = /\.(jpe?g|png|tiff?|webp)$/i;
  * Grouped the way pickBestCopies groups, and checked against the record's own
  * capture time, because a filename alone is not proof: IMG_0878 in the inbox
  * can be a different aeroplane from the img-0878 in the library, and a burst
- * frame shares its name with its neighbours. If the record's own source file
- * is still there, its capture instant settles which files are this photo.
- * Without it, files from two different instants are left alone rather than
- * guessed between.
+ * frame shares its name with its neighbours. A file from another second is
+ * another photograph, and so is one from the same second whose hundredths
+ * differ from the record's: the next frame of the burst. Neither is ever
+ * moved, even when it is the only file of that name left. If the record's own
+ * source file is still there, its capture instant settles which files are
+ * this photo. Without it, files from two different instants are left alone
+ * rather than guessed between.
  */
 async function inboxCopiesOf(record, inbox) {
   const sourceName = String(record?.source?.file ?? '');
@@ -753,14 +826,14 @@ async function inboxCopiesOf(record, inbox) {
   const stem = pluginStem(sourceName);
   const family = (f) =>
     stem ? pluginStem(f)?.core === stem.core : !pluginStem(f) && baseOf(f) === baseOf(sourceName);
-  const want = String(record?.exif?.rawDate ?? '');
 
   const found = [];
   for (const f of fs.readdirSync(inbox)) {
     if (!IMAGE.test(f) || !family(f)) continue;
-    const instant = await captureInstant(path.join(inbox, f));
-    if (want && instant && !instant.startsWith(`${want}.`)) continue; // a different photograph
-    found.push({ f, instant });
+    const full = path.join(inbox, f);
+    const { rawDate, subSec } = await readCaptureTime(full);
+    if (!sameFrame(record?.exif, rawDate, subSec)) continue; // a different photograph
+    found.push({ f, instant: await captureInstant(full) });
   }
 
   const own = found.find((x) => x.f === sourceName);
