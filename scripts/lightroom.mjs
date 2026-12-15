@@ -23,6 +23,13 @@ import path from 'node:path';
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 /** Four capitals and no digit: the shape of an ICAO airport code. */
 const ICAO = /^[A-Z]{4}$/;
+/**
+ * The shape of an ICAO type code: two to four characters, a letter first
+ * (H60, E3TF, MD11, GLEX). A registration is never that short, except a US
+ * one (N1KE, N12), which is left out of the shape. Military serials start
+ * with a digit (165678, 13-5072) and are not caught either.
+ */
+const TYPE_SHAPE = /^(?!N\d)[A-Z][A-Z0-9]{1,3}$/;
 
 // The plugin's own lists, as the filenames write them. The site's airport
 // list and type catalogue are added to these at run time, so a code either
@@ -109,7 +116,7 @@ export function parseExportName(fileName, known = {}) {
   const date = parts.pop();
   if (!DATE.test(date ?? '')) return null;
 
-  const out = { airline: '', typeCode: '', registration: '', airport: '', date, copy: stem.copy, unplaced: [] };
+  const out = { airline: '', typeCode: '', registration: '', airport: '', date, copy: stem.copy, unplaced: [], typeLike: [], regTie: false };
   let left = [];
 
   for (const raw of parts) {
@@ -139,6 +146,12 @@ export function parseExportName(fileName, known = {}) {
   if (!out.airport) out.airport = take((p) => ICAO.test(p));
   if (!out.airline) out.airline = take((p) => /^[A-Z]{2,3}$/.test(p));
 
+  // A type code is never the registration: not a second one the lists know,
+  // and not one they have never heard of. `H60_KBFI_2026-11-12` once filed
+  // "H60" as the registration because it was the only part left over.
+  out.typeLike = left.filter((p) => types.has(p) || TYPE_SHAPE.test(p));
+  left = left.filter((p) => !out.typeLike.includes(p));
+
   if (left.length === 1) {
     out.registration = left[0].toUpperCase();
     left = [];
@@ -148,9 +161,10 @@ export function parseExportName(fileName, known = {}) {
     // wrong half the time, and an empty field is easier to notice than a
     // wrong one.
     if (ranked[0].s > ranked[1].s) out.registration = ranked.shift().p.toUpperCase();
+    else out.regTie = true;
     left = ranked.map((r) => r.p);
   }
-  out.unplaced = left;
+  out.unplaced = [...out.typeLike, ...left];
 
   return out;
 }
@@ -402,8 +416,18 @@ export function seedFromExport({ fileName, keywords = [], library = [], known = 
     notes.push(`${code} is not in your airport list yet, so it was left off. Add it in the Airports tab.`);
   }
 
-  for (const part of parsed.unplaced) notes.push(`Could not tell what "${part}" in the filename is.`);
-  if (!reg && parsed.unplaced.length > 1) {
+  const types = new Set([...PLUGIN_TYPES, ...(known.types ?? [])]);
+  for (const part of parsed.unplaced) {
+    if (!parsed.typeLike.includes(part)) notes.push(`Could not tell what "${part}" in the filename is.`);
+    else if (types.has(part)) notes.push(`"${part}" is a second type code in the filename, so it was left out.`);
+    else {
+      notes.push(
+        `"${part}" looks like a type code the site does not know, so it was left out. ` +
+          'Add it to src/data/other-type-codes.json.',
+      );
+    }
+  }
+  if (!reg && parsed.regTie) {
     notes.push('More than one part could have been the registration, so none was filled in.');
   }
 

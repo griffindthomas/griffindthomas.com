@@ -31,6 +31,14 @@ export const INBOX = path.join(ROOT, 'photos-inbox');
 export const LIBRARY = path.join(ROOT, 'src', 'content', 'photos');
 const AIRPORTS_FILE = path.join(ROOT, 'src', 'data', 'airports.json');
 const TYPES_FILE = path.join(ROOT, 'src', 'data', 'aircraft-types.json');
+/**
+ * Real ICAO type codes that have no plate on the type board: E3TF, H60, the
+ * business jets. Every code in TYPES_FILE is a drawing on the board, so a
+ * type that should not be drawn goes here instead. A photo with one of these
+ * gets its type from the filename and shows in the gallery; the board stays
+ * as it is. Keyed by code, the name is for whoever reads the file.
+ */
+const OTHER_TYPES_FILE = path.join(ROOT, 'src', 'data', 'other-type-codes.json');
 
 /**
  * Long edge of the stored copy. The originals are up to 22 MP; committing
@@ -93,33 +101,82 @@ export const slugOf = (base) =>
  * slug, which is the whole point of it being a pure function of the name.
  * Different time, different aeroplane: take a slug of its own and say so.
  *
+ * Same second is not always the same frame either. A burst puts several
+ * frames in one second, so when both sides carry hundredths those decide too
+ * (see sameFrame). That is what stops a burst frame taking its neighbour's
+ * slug when the neighbour's file is no longer in the inbox to tell the two
+ * apart by name.
+ *
+ * Where it may go, in order: the plain slug; the slug of its own copy number
+ * (`_2`), which is what it gets anyway while the plain-named frame is in the
+ * inbox; its capture second; its capture second and hundredths. The first one
+ * that is free or already this frame's own record wins.
+ *
  * A frame with no EXIF date keeps the plain slug. There is nothing to compare
  * it against, and inventing a discriminator would churn the library on every
  * run.
  */
-export function resolveSlug(base, rawDate, { library = LIBRARY } = {}) {
+export function resolveSlug(base, rawDate, { library = LIBRARY, subSec = '', copyName = '' } = {}) {
   const plain = slugOf(base);
-  const jsonPath = path.join(library, `${plain}.json`);
-  if (!fs.existsSync(jsonPath)) return { slug: plain };
-
-  let existing;
-  try {
-    existing = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
-  } catch {
-    return { slug: plain };
-  }
-
-  const theirs = String(existing?.exif?.rawDate ?? '').trim();
   const mine = String(rawDate ?? '').trim();
-  if (!theirs || !mine || theirs === mine) return { slug: plain };
+  const read = (slug) => {
+    const jsonPath = path.join(library, `${slug}.json`);
+    if (!fs.existsSync(jsonPath)) return null;
+    try {
+      return JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+    } catch {
+      return {}; // unreadable: nothing to tell it apart by, as before
+    }
+  };
 
   // `2026:10:10 17:54:19` -> `20261010-175419`, which is this frame and no
   // other, and is the same every time it is imported.
   const stamp = mine.replace(/\D/g, '');
-  return {
-    slug: `${plain}-${stamp.slice(0, 8)}-${stamp.slice(8, 14)}`,
-    collidedWith: plain,
+  const tries = [plain];
+  if (copyName && slugOf(copyName) !== plain) tries.push(slugOf(copyName));
+  if (stamp) tries.push(`${plain}-${stamp.slice(0, 8)}-${stamp.slice(8, 14)}`);
+  if (stamp && fraction(subSec) !== null) {
+    tries.push(`${plain}-${stamp.slice(0, 8)}-${stamp.slice(8, 14)}-${String(subSec).trim()}`);
+  }
+
+  const mineHere = (slug) => {
+    const existing = read(slug);
+    return !existing || sameFrame(existing.exif, mine, subSec);
   };
+  let slug = tries.find(mineHere);
+  // Every name above already holds a different photograph. Number on.
+  for (let n = 2; !slug; n++) {
+    if (mineHere(`${tries.at(-1)}-${n}`)) slug = `${tries.at(-1)}-${n}`;
+  }
+  return slug === plain ? { slug } : { slug, collidedWith: plain };
+}
+
+/** SubSecTimeOriginal as a fraction of a second, or null when there is none. */
+function fraction(subSec) {
+  const s = String(subSec ?? '').trim();
+  return /^\d+$/.test(s) ? Number(`0.${s}`) : null;
+}
+
+/**
+ * Whether a record could be this frame, going by capture time alone.
+ *
+ * A different second is a different frame. The same second with hundredths on
+ * both sides that disagree is a different frame of the same burst. When the
+ * two cannot be compared (no date on one side, no hundredths on one side),
+ * they are taken to be the same frame, as they always were.
+ *
+ * Hundredths are compared as fractions of a second, to the nearest hundredth,
+ * so "62" and "620" are the same reading. The darktable toolkit matches
+ * re-exports by the same rule, so the two agree on what "the same frame" is.
+ */
+function sameFrame(exif, rawDate, subSec) {
+  const theirs = String(exif?.rawDate ?? '').trim();
+  const mine = String(rawDate ?? '').trim();
+  if (!theirs || !mine) return true;
+  if (theirs !== mine) return false;
+  const a = fraction(exif?.subSec);
+  const b = fraction(subSec);
+  return a === null || b === null || Math.abs(a - b) < 0.005;
 }
 
 /**
@@ -322,7 +379,7 @@ function loadContext(library = LIBRARY) {
     const file = e.source?.file;
     if (!file) continue;
     if (!bySource.has(file)) bySource.set(file, []);
-    bySource.get(file).push({ slug: e.slug, rawDate: String(e.exif?.rawDate ?? '') });
+    bySource.get(file).push({ slug: e.slug, rawDate: String(e.exif?.rawDate ?? ''), subSec: String(e.exif?.subSec ?? '') });
   }
 
   const readJson = (file, fallback) => {
@@ -334,6 +391,7 @@ function loadContext(library = LIBRARY) {
   };
   const airports = readJson(AIRPORTS_FILE, {});
   const catalogue = readJson(TYPES_FILE, []);
+  const otherTypes = readJson(OTHER_TYPES_FILE, {});
 
   return {
     entries,
@@ -341,7 +399,7 @@ function loadContext(library = LIBRARY) {
     airports,
     known: {
       airports: Object.keys(airports),
-      types: catalogue.flatMap((f) => f.codes ?? []),
+      types: [...catalogue.flatMap((f) => f.codes ?? []), ...Object.keys(otherTypes)],
       airlines: [...new Set(entries.map((e) => String(e.operator ?? '').split(' (')[0].trim()).filter(Boolean))],
     },
   };
@@ -392,11 +450,21 @@ export async function importOne(candidate, { force = false, library = LIBRARY, c
   // IMG_0878.JPG would take the freed name as a blank duplicate of its own
   // record. The capture time has to agree, so a different photograph that
   // reuses an old filename is never mistaken for it.
+  //
+  // The hundredths have to agree as well, where both sides have them. A burst
+  // frame exported under a name an earlier frame of the burst once had is a
+  // new photograph, never a replacement for that one.
   const records = ctx.bySource.get(candidate.file) ?? [];
   const before =
-    records.find((r) => r.rawDate && r.rawDate === String(rawDate)) ??
+    records.find((r) => r.rawDate && r.rawDate === String(rawDate) && sameFrame(r, rawDate, subSec)) ??
     records.find((r) => !r.rawDate || !rawDate);
-  const { slug, collidedWith } = before ? { slug: before.slug } : resolveSlug(candidate.base, rawDate, { library });
+  // A burst frame's own name (`..._2`), for when pickBestCopies has handed it
+  // the plain one because the plain-named file is not in the inbox.
+  const stem = pluginStem(candidate.file);
+  const copyName = stem?.copy ? `${stem.core}_${stem.copy}` : '';
+  const { slug, collidedWith } = before
+    ? { slug: before.slug }
+    : resolveSlug(candidate.base, rawDate, { library, subSec, copyName });
 
   const jpegName = `${slug}.jpg`;
   const jpegPath = path.join(library, jpegName);
@@ -408,10 +476,8 @@ export async function importOne(candidate, { force = false, library = LIBRARY, c
 
   // Said once, when the separate record is made, not on every run after.
   if (collidedWith && !existing) {
-    notes.push(
-      `${collidedWith} is already a different photograph, taken ${String(rawDate).slice(0, 10)} ` +
-        `vs its own date. Filed as ${slug}.`,
-    );
+    const when = fraction(subSec) === null ? String(rawDate) : `${rawDate}.${String(subSec).trim()}`;
+    notes.push(`${collidedWith} is already a different photograph, so this one (taken ${when}) was filed as ${slug}.`);
   }
 
   // What the Lightroom plugin wrote, for a photo nobody has filled in yet.
