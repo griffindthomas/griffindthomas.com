@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Alaska Airlines",
+  "registration": "N237AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 26, off to New York JFK.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T08:28:51",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b739-n237ak-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYABAAPu1kq04ppaQiMAgBMB2JZQC06CHYcyGYLV8FK8xeAAD8SPxdl+vqEIaKnuByQLTg52xnT1FF+xWAiRAApGnD7Z0RpP+ZE5DEQ3NmWjjuHXqiII1JQTDHhfm+F9kcHlJIvqDofV0Vnpx/+MAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 248,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 6400,
+    "rawDate": "2026:12:16 08:28:51",
+    "subSec": "36"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B739_N237AK_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2317695,
+    "originalLongEdge": 5145
+  }
+}

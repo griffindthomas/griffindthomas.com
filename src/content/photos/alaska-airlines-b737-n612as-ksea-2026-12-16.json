@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-700",
+  "typeCode": "B737",
+  "operator": "Alaska Airlines",
+  "registration": "N612AS",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 83, on its takeoff roll for Anchorage.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:52:27",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b737-n612as-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAACwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JYwCw7CHWyEmtAWkmwAD+i1c1e2tplzhlSLsdUYZI6kO/+NvbrFdOqTgz4fd+5HsGOMNBSFdnydGTdYr9dPohvzmKmSkLmaIouh8E+PTgxHlD+lphVdjtzG1hpAiq1hRiEXAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 200,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 09:52:27",
+    "subSec": "59"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B737_N612AS_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2314798,
+    "originalLongEdge": 4965
+  }
+}

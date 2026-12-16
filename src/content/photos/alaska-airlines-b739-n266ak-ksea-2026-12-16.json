@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Alaska Airlines",
+  "registration": "N266AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 326, off to Tampa.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:04:35",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b739-n266ak-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCdACIBgeztgkaVY32wAP6YJT5DIkwEBzMWxTszZQcEintK0Enn2fgteruprUi39ltWTrIIxAsrB0OTZEwXDi8EspvZdzGACxeveERlGl58JxVTe9uDYMFrv7MGF4DNAlRBHe1cNX1rqSHinhngAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 300,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 09:04:35",
+    "subSec": "44"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B739_N266AK_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2946948,
+    "originalLongEdge": 5358
+  }
+}

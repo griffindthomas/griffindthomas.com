@@ -1,0 +1,37 @@
+{
+  "aircraft": "Airbus A350-900",
+  "typeCode": "A359",
+  "operator": "Delta",
+  "registration": "N506DN",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Delta 166, just in from Tokyo Haneda.",
+  "tags": [
+    "airliner",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T08:32:25",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-a359-n506dn-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoYABAALrV2u12jqampiYC0SxgFYQRGMDDT6/2318E/npAA/sTJhvLwYpsc+ZA296OxVgCn9w4BO3ECHBQUZoYWmETykELJtOswa5WzC0+icHuRgQ6T9EN88KoforqB9KeIAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 156,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 6400,
+    "rawDate": "2026:12:16 08:32:25",
+    "subSec": "20"
+  },
+  "source": {
+    "file": "Delta_A359_N506DN_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3147959,
+    "originalLongEdge": 5790
+  }
+}

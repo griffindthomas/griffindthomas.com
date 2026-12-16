@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N703AL",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 615, in from St. Louis.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:05:16",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b39m-n703al-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCdABuKGpurCBz7kAD+jPZq4TbJTKRTYlSiIfZg4AXqAbsKoDod1cq6tFdpYwR2tWS16Pt8a8jJOBPSEL0j7HccAbV2SrfulKfJUg7qamFkSM9/u9GO7ngAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 183,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 09:05:16",
+    "subSec": "58"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B39M_N703AL_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2666078,
+    "originalLongEdge": 5031
+  }
+}

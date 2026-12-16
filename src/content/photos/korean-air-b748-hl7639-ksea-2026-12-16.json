@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 747-8",
+  "typeCode": "B748",
+  "operator": "Korean Air",
+  "registration": "HL7639",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Korean Air Cargo 261, touching down from Atlanta.",
+  "tags": [
+    "cargo",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:29:49",
+  "timezone": "America/Los_Angeles",
+  "image": "./korean-air-b748-hl7639-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoYABAAPu1kq04ppaQiMAgBMB2JYwC7ACHXFdhrVDqZtAD+UTJrEX0hQHpvxiKzhbQip9dm2Y5mqXdN4hUN2t3lMRaBxpuxDNT7GhsKxGvgtCAhbgowyCn4I+QmfAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 300,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 3200,
+    "rawDate": "2026:12:16 09:29:49",
+    "subSec": "80"
+  },
+  "source": {
+    "file": "Korean-Air_B748_HL7639_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3201003,
+    "originalLongEdge": 6315
+  }
+}

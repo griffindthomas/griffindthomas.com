@@ -1,0 +1,38 @@
+{
+  "aircraft": "Embraer 175",
+  "typeCode": "E75L",
+  "operator": "Alaska Airlines (Horizon)",
+  "registration": "N662QX",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "The \"Go Dawgs\" jet, in University of Washington purple and gold. Off to Sacramento as Alaska 2430.",
+  "tags": [
+    "airliner",
+    "narrowbody",
+    "special-livery"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T08:31:51",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-e75l-n662qx-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JZQC7AB5cs6pp3e+8APxSGTB34306UNDLmzoUffa5CfSiVQzPsvA5e1Wovn9+RnxrPBfiaIOTUjMZqvft35GooamI49Yvgq0IokAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 259,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 5000,
+    "rawDate": "2026:12:16 08:31:51",
+    "subSec": "87"
+  },
+  "source": {
+    "file": "Alaska-Airlines_E75L_N662QX_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2176264,
+    "originalLongEdge": 5712
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "aircraft": "Embraer 175",
+  "typeCode": "E75L",
+  "operator": "Alaska Airlines (Horizon)",
+  "registration": "N670QX",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 2471, off to Reno.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:17:42",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-e75l-n670qx-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JZwAAKFkzSyZ9ZaYe8eAA/FL34Uj7RYJ2IBLe+Ngxc4WPdLMX20ob3/VIVUSMyYFjazNH3agf33tAeAUEaorazRKZm1VkRuUofgYmsa/DSQIrIdgAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 248,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2000,
+    "rawDate": "2026:12:16 09:17:42",
+    "subSec": "51"
+  },
+  "source": {
+    "file": "Alaska-Airlines_E75L_N670QX_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 1043715,
+    "originalLongEdge": 3687
+  }
+}

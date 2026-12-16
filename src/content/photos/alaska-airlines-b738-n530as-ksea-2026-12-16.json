@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-800",
+  "typeCode": "B738",
+  "operator": "Alaska Airlines",
+  "registration": "N530AS",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 283, off to San Jose.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:01:54",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b738-n530as-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoYABAAPu1kqU2ppaOiMAgBMB2JZwDImB6MpfbVNb4UYDCKAAD+sKr8r5WhktdFxm668+SxqVrFiqgMtL7qjPohlYPvLQbIfSgNyk3mWad/atAKe1DrAqkTLNp4NpLABtMgY5BAAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 214,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 3200,
+    "rawDate": "2026:12:16 09:01:54",
+    "subSec": "27"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B738_N530AS_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 1895297,
+    "originalLongEdge": 5223
+  }
+}

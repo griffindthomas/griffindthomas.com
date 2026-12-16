@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 777F",
+  "typeCode": "B77L",
+  "operator": "China Cargo Airlines",
+  "registration": "B-222N",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "China Cargo 233, on its takeoff roll for Dallas/Fort Worth.",
+  "tags": [
+    "cargo",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:15:26",
+  "timezone": "America/Los_Angeles",
+  "image": "./china-cargo-airlines-b77l-b-222n-ksea-2026-12-16-2.jpg",
+  "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JYwC2yB6GExZXjbGhDgAA/FIfX70mA7OivwkFNTLNjqsrNqPO0kLT86rS/MhpG2xzzQjEAcWgKfKxW82z8e1y+MJoDBesO1JqcAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 1600,
+    "rawDate": "2026:12:16 10:15:26",
+    "subSec": "93"
+  },
+  "source": {
+    "file": "China-Cargo-Airlines_B77L_B-222N_KSEA_2026-12-16_2.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3040910,
+    "originalLongEdge": 5673
+  }
+}

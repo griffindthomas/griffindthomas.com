@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 8",
+  "typeCode": "B38M",
+  "operator": "Alaska Airlines",
+  "registration": "N845AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 385, off to Toronto.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T08:48:47",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b38m-n845ak-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoYABAAPu1oqk6ppiQiMAgBMB2JZwC+SCGHlksv5HErh7dcAAD+rpvlDOyXyXrS36xADLr8Bsfvfkwq5oPFJRHvg9EzkveOddbigttzFilCAvmWO2wWrSk7cHRRAAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 165,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 08:48:47",
+    "subSec": "35"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B38M_N845AK_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 1891396,
+    "originalLongEdge": 6201
+  }
+}

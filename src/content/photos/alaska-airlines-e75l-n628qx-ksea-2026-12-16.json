@@ -1,0 +1,37 @@
+{
+  "aircraft": "Embraer 175",
+  "typeCode": "E75L",
+  "operator": "Alaska Airlines (Horizon)",
+  "registration": "N628QX",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 2405, heading out to Kalispell.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:57:40",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-e75l-n628qx-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQCw7BSD3MUZJaCiqAAA+EV8nzwBKwfY4YsPh4POkRFbCGmGe+TdLktVpE8n1q0TlL6JbKtY6pNTUCyaXBGNZ0GLDH6KbCguKYRsiNPxPpvqAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 113,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2500,
+    "rawDate": "2026:12:16 09:57:40",
+    "subSec": "54"
+  },
+  "source": {
+    "file": "Alaska-Airlines_E75L_N628QX_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3627788,
+    "originalLongEdge": 5973
+  }
+}

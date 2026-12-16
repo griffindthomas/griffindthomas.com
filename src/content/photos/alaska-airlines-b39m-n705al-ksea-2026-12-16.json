@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N705AL",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 402, off to Anchorage.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T08:32:41",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b39m-n705al-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JYwC7ACHEvux/tjvGu/bwAP5SqAcllPCRhDRFWWnikdNpUrNhGicSWFJx9i8fC9TKlcM/6Izna7944fcgsR4aTCSR9h1skNMD82Np68+QoAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 113,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 08:32:41",
+    "subSec": "89"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B39M_N705AL_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 1757571,
+    "originalLongEdge": 5292
+  }
+}

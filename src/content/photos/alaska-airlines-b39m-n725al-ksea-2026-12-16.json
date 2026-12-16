@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N725AL",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 418, on its takeoff roll for Kansas City.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:26:12",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b39m-n725al-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JQBWAAszqXwEcqh8lOAD3BGEHbIRokoYzJWIOJR6A4tsrmSYlEuzDSZsQfy3O0e+hb1rnhP6WwdQa+qtOYc/YZxwrLQGsrd7/3j+YhUyoS297bGUsmPHOgAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 118,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 1600,
+    "rawDate": "2026:12:16 10:26:12",
+    "subSec": "47"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B39M_N725AL_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 4092543,
+    "originalLongEdge": 6108
+  }
+}

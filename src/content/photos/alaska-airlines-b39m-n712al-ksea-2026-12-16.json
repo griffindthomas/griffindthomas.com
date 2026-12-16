@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N712AL",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 1460, in from Calgary.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:10:33",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b39m-n712al-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoYABAAPu1krU6ppaSiMAgBMB2JYwCw7CHWvDmLR6prjtSAAP3LNLxQEGYbyLLK7Pbh5erpp/G9VmkAuNU1c8U4cJhquSGWz9jMwpCtE9xsGlIcK099RHcgs7GKErtHGWGypyPss42hpTF2YAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 225,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 09:10:33",
+    "subSec": "43"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B39M_N712AL_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3329742,
+    "originalLongEdge": 5937
+  }
+}

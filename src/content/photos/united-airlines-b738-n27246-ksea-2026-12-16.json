@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-800",
+  "typeCode": "B738",
+  "operator": "United Airlines",
+  "registration": "N27246",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "United 1356, off to Denver.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T08:50:44",
+  "timezone": "America/Los_Angeles",
+  "image": "./united-airlines-b738-n27246-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoYABAAPu1kqU2ppaOiMAgBMB2JZQC06CIJumk7jNS9uBkgAP6uwgqdf2B1zcbBoIdEgMnbDS+/THWxB1CT99uVGy8moYqAw9qvKrlS2ILcLdd1BfNGtGcXYwsrD+uw3a10enqWwVveCmhkuL4E7onTjDlw8WoE4ObwQAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 281,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 08:50:44",
+    "subSec": "40"
+  },
+  "source": {
+    "file": "United-Airlines_B738_N27246_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3528594,
+    "originalLongEdge": 5703
+  }
+}

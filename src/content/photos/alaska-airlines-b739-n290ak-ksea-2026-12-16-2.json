@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Alaska Airlines",
+  "registration": "N290AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 500, on its takeoff roll for Indianapolis.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": true,
+  "shotAt": "2026-12-16T10:29:01",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b739-n290ak-ksea-2026-12-16-2.jpg",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoYABAAPu1oqk6ppiQiMAgBMB2JQBWABDoDymzco8DDOF+BsAD+r00Y7eP5UtFyaNmxSuNyjXQSaU9Tjvl4/c97gbbJJxSo3ohv7fE1OhvIuZOQUTXvXiDRD+Q6wfDgTRShI3P1wAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 270,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2000,
+    "rawDate": "2026:12:16 10:29:01",
+    "subSec": "40"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B739_N290AK_KSEA_2026-12-16_2.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3351222,
+    "originalLongEdge": 6186
+  }
+}

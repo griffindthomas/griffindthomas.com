@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N709AL",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 494, heading out to San Antonio.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": true,
+  "shotAt": "2026-12-16T10:23:05",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b39m-n709al-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JQBdgA3ETw7nE6+UvwDgA/oz2b2VgdahouoDW5nqFb6+KsFaXHsaWXv4rYMdNng9kgSBjZdQ9cnjMJ3I4W80HMDgFZ6z4O2IvSuvsivAa3YDu2h6/VdAxFjr1/Eqt6IpILegA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 174,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2000,
+    "rawDate": "2026:12:16 10:23:05",
+    "subSec": "20"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B39M_N709AL_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3746979,
+    "originalLongEdge": 5829
+  }
+}

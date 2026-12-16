@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Alaska Airlines",
+  "registration": "N448AS",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 348, in from Atlanta.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:21:58",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b739-n448as-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYABAAPu1kqU4ppaOiMAgBMB2JYwCw7BuADY8WJogTvjEgAPcEkoDY6npsRrI1a5BW0V3Hnl1jzX2204Xm9rA7pg5BtGZkEmLBzcTs1QHX00tj8SicaWD8E8M2j0wkAFDFO7KiogAAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 113,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 3200,
+    "rawDate": "2026:12:16 09:21:58",
+    "subSec": "67"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B739_N448AS_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3383471,
+    "originalLongEdge": 5757
+  }
+}

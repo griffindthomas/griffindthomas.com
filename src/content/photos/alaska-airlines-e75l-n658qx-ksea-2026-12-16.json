@@ -1,0 +1,37 @@
+{
+  "aircraft": "Embraer 175",
+  "typeCode": "E75L",
+  "operator": "Alaska Airlines (Horizon)",
+  "registration": "N658QX",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 2151, heading out to Pullman.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:07:24",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-e75l-n658qx-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JYwCw7Be86JAauT1jRIAA/c9gglWrETr30/gijLMTeHc2v3GHMVH+GzbjPkT3UmRCu+BEo444R29vgaZYQFgCoRLBht18fYYyhjQVFkEqBrv5Py3fiJUpSAVUAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 183,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2500,
+    "rawDate": "2026:12:16 10:07:24",
+    "subSec": "18"
+  },
+  "source": {
+    "file": "Alaska-Airlines_E75L_N658QX_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3065590,
+    "originalLongEdge": 5262
+  }
+}

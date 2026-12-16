@@ -1,0 +1,37 @@
+{
+  "aircraft": "McDonnell Douglas MD-11",
+  "typeCode": "MD11",
+  "operator": "FedEx",
+  "registration": "N607FE",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "FedEx 3824, on its takeoff roll for Oakland. FedEx's MD-11s only started flying again in May 2026, after six months grounded.",
+  "tags": [
+    "cargo",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:54:46",
+  "timezone": "America/Los_Angeles",
+  "image": "./fedex-md11-n607fe-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoYABAALrV2u12jqampiYC0SygE6AIdG5dpqAyJuP4mAAD913hjDizBchith6mrwnTRdjhOFUoJD84AhdQtX4fBaFfcpOyWQQYlhbVKh/T5WpJ7zUi6C7FCIAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2500,
+    "rawDate": "2026:12:16 09:54:46",
+    "subSec": "41"
+  },
+  "source": {
+    "file": "FedEx_MD11_N607FE_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3251692,
+    "originalLongEdge": 6615
+  }
+}

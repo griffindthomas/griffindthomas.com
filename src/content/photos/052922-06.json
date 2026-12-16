@@ -13,7 +13,7 @@
   ],
   "featured": false,
   "order": 0,
-  "draft": false,
+  "draft": true,
   "shotAt": "2022-05-29T15:26:59",
   "timezone": "America/Los_Angeles",
   "image": "./052922-06.jpg",

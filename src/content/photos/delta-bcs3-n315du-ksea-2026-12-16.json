@@ -1,0 +1,37 @@
+{
+  "aircraft": "Airbus A220-300",
+  "typeCode": "BCS3",
+  "operator": "Delta",
+  "registration": "N315DU",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Delta 2533, heading out to San Diego.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:24:44",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-bcs3-n315du-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCw7CL3phoOFoiNyDMgAP3RSrERFjZuuTb/pNeLL/fqKTOJkkEQaCjAZPF+5cVKPC1VkwMhZAY5y9yJu4SV2YeANgPgpU62wZG++AnLHFs7ciTSTuV4TpGIDEQpICrQ1wAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 183,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2500,
+    "rawDate": "2026:12:16 10:24:44",
+    "subSec": "64"
+  },
+  "source": {
+    "file": "Delta_BCS3_N315DU_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3589552,
+    "originalLongEdge": 6117
+  }
+}

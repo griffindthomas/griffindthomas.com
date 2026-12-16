@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 8",
+  "typeCode": "B38M",
+  "operator": "Southwest Airlines",
+  "registration": "N8884Q",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Southwest 4519, heading out to Austin.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:55:48",
+  "timezone": "America/Los_Angeles",
+  "image": "./southwest-airlines-b38m-n8884q-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JQBYdhDjPXnvfNnEKAAD+izY1/uNnzLbicjXcFP431sNisLsGJiifwJ9ik5F00AlRl7ftHzmSX+AwG8suGpG4KY3K6I6uKNN8rA7ocAiiqToA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 118,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 09:55:48",
+    "subSec": "58"
+  },
+  "source": {
+    "file": "Southwest-Airlines_B38M_N8884Q_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3436412,
+    "originalLongEdge": 5898
+  }
+}

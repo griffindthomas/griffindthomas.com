@@ -1,0 +1,37 @@
+{
+  "aircraft": "Embraer 175",
+  "typeCode": "E75L",
+  "operator": "Alaska Airlines (Skywest)",
+  "registration": "N189SY",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 3344, in from Salt Lake City.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T08:41:34",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-e75l-n189sy-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAwBACdASoYABAAPu1kqk4ppaQiMAgBMB2JQBOmUGSPiWgRkQTnp7vb+MQA/sTIEsvLJHerviItWdeczAwYYjxA7aU4S4cDL+59jJaDlt1mth4YMl3CjV9wCxuX+eEoGASSHkDpPfS/YynXwJftCTPlyFnhg9dWgAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 135,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 08:41:34",
+    "subSec": "99"
+  },
+  "source": {
+    "file": "Alaska-Airlines_E75L_N189SY_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3344239,
+    "originalLongEdge": 5505
+  }
+}

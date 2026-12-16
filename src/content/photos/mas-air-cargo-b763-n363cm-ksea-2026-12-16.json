@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 767-300",
+  "typeCode": "B763",
+  "operator": "ABX Air",
+  "registration": "N363CM",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "ABX Air 814, off to Portland. Plain white all over, so the registration is the only clue.",
+  "tags": [
+    "cargo",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:06:23",
+  "timezone": "America/Los_Angeles",
+  "image": "./mas-air-cargo-b763-n363cm-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoYABAAPu1orU6ppiSiMAgBMB2JZQDLS8ADAoc45/kwZQAA/lDS8dvj1dwKhnzztdoX8QAad68bZAjDkSU+HSQ4i9mid1NEnvmJylYRwCzrqxCK3xgAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2000,
+    "rawDate": "2026:12:16 10:06:23",
+    "subSec": "54"
+  },
+  "source": {
+    "file": "MAS-Air-Cargo_B763_N363CM_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2876928,
+    "originalLongEdge": 6546
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Alaska Airlines",
+  "registration": "N471AS",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 518, slowing down after landing from Cincinnati.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:27:29",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b739-n471as-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYABAAPu1kqk4ppaQiMAgBMB2JYgCdG1/AWGaZ6AwaGZdAAP5R06EWDTa8UFSpV2/CbvHeyX6hJHJj6NB6Xrsg5A5BR5k6iEaYEVtJqchDuYR73Zkizkj4KYIqvHXw2srUfSCYxM910QqUsXdGFoJQg+LTvyIwAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 1600,
+    "rawDate": "2026:12:16 10:27:29",
+    "subSec": "87"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B739_N471AS_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2403074,
+    "originalLongEdge": 4566
+  }
+}

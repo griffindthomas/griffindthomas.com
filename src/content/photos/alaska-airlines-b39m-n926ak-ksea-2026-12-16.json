@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N926AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 496, on its takeoff roll for Los Angeles.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": true,
+  "shotAt": "2026-12-16T10:22:15",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b39m-n926ak-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JQBOgBDrPNdR00osXwAD+UXTnVfO9xM1rCkmugsBwH6EtS0jSjWDVRctItGQf5kM+g6Zmp5EyvqbFf1XBAwkuGiiMBMs1XvL69/ehwUlNEAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 113,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2500,
+    "rawDate": "2026:12:16 10:22:15",
+    "subSec": "60"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B39M_N926AK_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3239336,
+    "originalLongEdge": 5943
+  }
+}

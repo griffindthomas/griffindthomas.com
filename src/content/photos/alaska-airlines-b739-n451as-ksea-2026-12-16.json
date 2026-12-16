@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Alaska Airlines",
+  "registration": "N451AS",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "ETOPS on the nose gear door: this one is cleared for the long overwater flights.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:24:15",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b739-n451as-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoYABAAPu1oqk6ppiQiMAgBMB2JYwCdACHPAPNMJK7uPZxAAP3K+vS8gQh/Gn3YIS4TF9cTFF8fgLvGg953wKjf8SA90KqrmnmFREe+AQzcWh+FP8tmdqdghDijDcVOXlk4HWRbCoFErszzECxHo96gAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 1600,
+    "rawDate": "2026:12:16 10:24:15",
+    "subSec": "61"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B739_N451AS_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2467782,
+    "originalLongEdge": 5223
+  }
+}

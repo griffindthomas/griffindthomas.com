@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-800",
+  "typeCode": "B738",
+  "operator": "Alaska Airlines",
+  "registration": "N585AS",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 305, off to Miami.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:05:55",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b738-n585as-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwDE2CIBKm/hAND1Ok32PAD+Ueq8sliQu+PshF+sP5WgfZ45atD9iUm2S8Mv83FiOOju196oMEG0/oNURiV0mrGzT9a2O7fxK3CATN79oAm82tY8/1wA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 123,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 3200,
+    "rawDate": "2026:12:16 09:05:55",
+    "subSec": "37"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B738_N585AS_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 1422796,
+    "originalLongEdge": 4305
+  }
+}

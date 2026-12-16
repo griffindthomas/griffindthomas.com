@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 787-10",
+  "typeCode": "B78X",
+  "operator": "Korean Air",
+  "registration": "HL8535",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Korean Air 41, just in from Seoul.",
+  "tags": [
+    "airliner",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T08:29:14",
+  "timezone": "America/Los_Angeles",
+  "image": "./korean-air-b78x-hl8535-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQAwCdASoYABAALrV2u12jqampiYC0SgCdH8AGBVnSOr9XpZQAAP7x8QgDw8h4DYU19N4DSsIIUYb/0ZpoGopzfk0f6lIWOrReYdyiqo2GAJmL4RznC7MaheqtcRfL14OrMZeJOtqL5CzF8hRAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 225,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 5000,
+    "rawDate": "2026:12:16 08:29:14",
+    "subSec": "40"
+  },
+  "source": {
+    "file": "Korean-Air_B78X_HL8535_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3558731,
+    "originalLongEdge": 6417
+  }
+}

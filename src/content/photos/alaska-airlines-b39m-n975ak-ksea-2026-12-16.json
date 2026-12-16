@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N975AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 608, in from San Diego.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:00:53",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b39m-n975ak-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQCo9CHSmlzZvfCPhCqAAPxrd/HgD/sxYfcLIEYCEI503Ymv9WJEHHKc/ZMIMwJyagCSQ0SQlYo9In3tFwO5+/ZNUjo80NKRASCBg1u1e2GAAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 113,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2500,
+    "rawDate": "2026:12:16 09:00:53",
+    "subSec": "27"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B39M_N975AK_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2926282,
+    "originalLongEdge": 5736
+  }
+}

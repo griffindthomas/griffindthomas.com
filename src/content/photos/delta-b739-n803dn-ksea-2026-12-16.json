@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Delta",
+  "registration": "N803DN",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "In from Cincinnati that morning as Delta 966.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:17:05",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-b739-n803dn-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoYABAAPu1kqU2ppaOiMAgBMB2JQBadA3FfBAo5QYWX74AA/lKI7kseeflVKQCIPhtTFI9ApdC8K6Ol2ndr/WN7YZyhS+NnvbQ6tsTShOceOlL48SRe0LrWPaJwjGQLNmLich0+2gRcnTiJSZMkkgAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 104,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2500,
+    "rawDate": "2026:12:16 10:17:05",
+    "subSec": "69"
+  },
+  "source": {
+    "file": "Delta_B739_N803DN_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3186493,
+    "originalLongEdge": 5226
+  }
+}

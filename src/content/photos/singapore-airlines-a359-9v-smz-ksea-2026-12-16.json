@@ -1,0 +1,37 @@
+{
+  "aircraft": "Airbus A350-900",
+  "typeCode": "A359",
+  "operator": "Singapore Airlines",
+  "registration": "9V-SMZ",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Singapore Airlines 27, taxiing out for Singapore, 8,000 miles away.",
+  "tags": [
+    "airliner",
+    "widebody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:23:46",
+  "timezone": "America/Los_Angeles",
+  "image": "./singapore-airlines-a359-9v-smz-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZwAAW8tVGp9EavXnAAD+sBRcupL2pnTzXeC0Q+NpkNtAVs4w++vA4lqSGlJx2XkLlQ6clsscLN4vgAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2000,
+    "rawDate": "2026:12:16 09:23:46",
+    "subSec": "15"
+  },
+  "source": {
+    "file": "Singapore-Airlines_A359_9V-SMZ_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3384790,
+    "originalLongEdge": 6546
+  }
+}

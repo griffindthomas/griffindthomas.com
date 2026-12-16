@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 8",
+  "typeCode": "B38M",
+  "operator": "AeroMexico",
+  "registration": "N759AM",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "AeroMexico 495, on its takeoff roll for Mexico City.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:58:51",
+  "timezone": "America/Los_Angeles",
+  "image": "./aeromexico-b38m-n759am-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwCo9BQUFqkyZVa4YgDWfiU91qiUTV+in2BaDL54JWcPyniAFZbWk6lLq7lu3r3lXlchUEqEBzgCBIwKYErr/kUDzWxXZuh7BptH22hPZQI0AAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 108,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2500,
+    "rawDate": "2026:12:16 09:58:51",
+    "subSec": "84"
+  },
+  "source": {
+    "file": "AeroMexico_B38M_N759AM_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2605331,
+    "originalLongEdge": 5316
+  }
+}

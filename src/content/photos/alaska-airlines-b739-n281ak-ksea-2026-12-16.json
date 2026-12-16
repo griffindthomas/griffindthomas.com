@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-900",
+  "typeCode": "B739",
+  "operator": "Alaska Airlines",
+  "registration": "N281AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 491, in from Burbank.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:13:29",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b739-n281ak-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQAwCdASoYABAAPu1kqU2ppaQiMAgBMB2JYwCdABbIm1RrXkSAANY+/LeKSVr9URqL5Ing54QDuoXXiqtsFusaNnERXUHDvtxI0K8HCmO7qatGhzyeI7QukXToGBHk4JxKr80L6z+QQODS+K6nJKba2TfTwgAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 300,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 3200,
+    "rawDate": "2026:12:16 09:13:29",
+    "subSec": "01"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B739_N281AK_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3302517,
+    "originalLongEdge": 5754
+  }
+}

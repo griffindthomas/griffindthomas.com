@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737-800",
+  "typeCode": "B738",
+  "operator": "Alaska Airlines",
+  "registration": "N586AS",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 535, heading out to Denver.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:11:08",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b738-n586as-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JYwCdG1/AT4/w53rZpxQAAP3Pi4svVOZ3asrFvN4lqiIMNBeh9KKb9K8zN3zN4rWepQ3REN+Z/x4jf9U5BD6Aoff/7rHFeD5xxuSRWKbeO2U8dHb1nlvmKAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 135,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2500,
+    "rawDate": "2026:12:16 10:11:08",
+    "subSec": "12"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B738_N586AS_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 4650641,
+    "originalLongEdge": 6630
+  }
+}

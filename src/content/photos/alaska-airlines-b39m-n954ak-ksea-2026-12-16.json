@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N954AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska 490, in from Portland.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:14:17",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b39m-n954ak-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQAwCdASoYABAAPu1mq04ppaQiMAgBMB2JZQCdACHcatHTzPC0agAA/q66i9cuXZtip/cG8mn7CDpfuO5GcIRnvmMt5Psk2UXnnlBEwDVPqr6DkI9mxquwljRdDnRisnisThS7L2pUW4xROtgAFa8IY0hQAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 281,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 4000,
+    "rawDate": "2026:12:16 09:14:17",
+    "subSec": "96"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B39M_N954AK_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2516885,
+    "originalLongEdge": 5349
+  }
+}

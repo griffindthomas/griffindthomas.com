@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 757-300",
+  "typeCode": "B753",
+  "operator": "Delta",
+  "registration": "N585NW",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Delta 536, off to Minneapolis. The 757-300 is the longest single-aisle twinjet ever built.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:09:50",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-b753-n585nw-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZwC7ACHcZljgRyCbekg3AAD+jrpTlV0lUFUIpy+sfzqp9o/WodaRiFDLG6w4oGEFnA5wUqejfQF5XTonuZraRzWAYTNpyOBESRxzr5MJKDaRNzLj74rjQwdzh38msdXwAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 225,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 3200,
+    "rawDate": "2026:12:16 09:09:50",
+    "subSec": "33"
+  },
+  "source": {
+    "file": "Delta_B753_N585NW_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 2588823,
+    "originalLongEdge": 5256
+  }
+}
