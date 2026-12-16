@@ -683,6 +683,26 @@ async function git(...args) {
   }
 }
 
+/**
+ * Send commits that are saved here but never reached GitHub.
+ *
+ * Publish is a commit and then a push, and the connection can drop between
+ * the two. The next press finds no edits left to commit, and used to answer
+ * "Nothing to publish" while the photos sat on this computer. Returns null
+ * when there is nothing waiting.
+ */
+async function pushWaiting() {
+  const count = await git('rev-list', '--count', '@{u}..HEAD');
+  const waiting = count.ok ? Number(count.out) : 0;
+  if (!waiting) return null;
+  const r = await git('push');
+  const what = waiting === 1 ? '1 earlier publish' : `${waiting} earlier commits`;
+  return { ok: r.ok, log: [r.ok ? `Sent ${what} that had not gone out.` : PUSH_FAILED, `$ git push\n${r.out}`] };
+}
+
+const PUSH_FAILED =
+  'Saved on this computer, but not sent to the site. Check the connection and press Publish again.';
+
 function json(res, status, body) {
   const payload = JSON.stringify(body);
   res.writeHead(status, {
@@ -1107,7 +1127,12 @@ const server = http.createServer(async (req, res) => {
       const { message } = JSON.parse((await readBody(req)).toString('utf8'));
       const status = await git('status', '--porcelain');
       if (!status.ok) return json(res, 400, { error: 'Not a git repository' });
-      if (!status.out) return json(res, 200, { ok: true, log: ['Nothing to publish'] });
+      if (!status.out) {
+        const sent = await pushWaiting();
+        if (!sent) return json(res, 200, { ok: true, pushed: false, log: ['Nothing to publish'] });
+        if (!sent.ok) return json(res, 500, { error: 'git push failed', log: sent.log });
+        return json(res, 200, { ok: true, log: sent.log });
+      }
 
       /**
        * Publish stages ONLY what the studio itself writes.
@@ -1162,7 +1187,10 @@ const server = http.createServer(async (req, res) => {
         : [];
 
       if (mine.length === 0) {
-        return json(res, 200, { ok: true, log: ['Nothing of yours to publish.', ...note] });
+        const sent = await pushWaiting();
+        if (!sent) return json(res, 200, { ok: true, pushed: false, log: ['Nothing of yours to publish.', ...note] });
+        if (!sent.ok) return json(res, 500, { error: 'git push failed', log: [...sent.log, ...note] });
+        return json(res, 200, { ok: true, log: [...sent.log, ...note] });
       }
 
       // `git add` fails outright on a path that neither exists nor is tracked,
@@ -1177,7 +1205,10 @@ const server = http.createServer(async (req, res) => {
       ]) {
         const r = await git(...step);
         log.push(`$ git ${step[0]} ${step[0] === 'add' ? '(content only)' : ''}\n${r.out}`);
-        if (!r.ok) return json(res, 500, { error: `git ${step[0]} failed`, log });
+        if (!r.ok) {
+          if (step[0] === 'push') log.push(PUSH_FAILED);
+          return json(res, 500, { error: `git ${step[0]} failed`, log });
+        }
       }
       return json(res, 200, { ok: true, log: [...log, ...note] });
     }

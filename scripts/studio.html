@@ -3092,11 +3092,13 @@
           const body = await res.json();
           showLog([
             ...(body.log ?? []),
-            body.error ?? "Pushed. The site rebuilds in about a minute.",
+            // Only claim a push that happened: this used to follow "Nothing to
+            // publish" as well, which read as though the photos had gone out.
+            ...(body.error ? [body.error] : body.pushed === false ? [] : ["Pushed. The site rebuilds in about a minute."]),
           ]);
           await load();
         } catch (err) {
-          showLog([`Publish failed: ${err?.message ?? err}`, "Nothing was committed. Try again."]);
+          showLog([`Publish failed: ${err?.message ?? err}`, "Check the studio is still running, then press Publish again."]);
         } finally {
           button.disabled = false;
         }
