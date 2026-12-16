@@ -1,0 +1,34 @@
+{
+  "aircraft": "Boeing 777-9",
+  "typeCode": "B779",
+  "operator": "The Boeing Company",
+  "registration": "N779XW",
+  "airport": "KBFI",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-11T15:27:55",
+  "timezone": "America/Los_Angeles",
+  "image": "./the-boeing-company-b779-n779xw-kbfi-2026-12-11.jpg",
+  "lqip": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAABQBACdASoYABAAPu1iqk4ppaQiMAgBMB2JZQDE23wAxz4vMxfl514XMJFgAPxvRCRW+z+m1rIqY/YHQ6z1uOdcd0jzqk8ce3LxLA1IpQ+xAuEALWAdVsTWFh3gEJuzoelXnKy8UJMOju5RelMGfmkbi7IAkJQLZis22/nGLKwAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 800,
+    "rawDate": "2026:12:11 15:27:55",
+    "subSec": "99"
+  },
+  "source": {
+    "file": "The-Boeing-Company_B779_N779XW_KBFI_2026-12-11.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 5472831,
+    "originalLongEdge": 5886
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "aircraft": "Boeing 737 MAX 8",
+  "typeCode": "B38M",
+  "operator": "TUI",
+  "registration": "D-AMAN",
+  "airport": "KBFI",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-14T12:39:17",
+  "timezone": "America/Los_Angeles",
+  "image": "./tui-b38m-d-aman-kbfi-2026-12-14.jpg",
+  "lqip": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYABAAPu1kqU2ppaQiMAgBMB2JZwAAW+uUdWvav4nP2UcAAP7S2J6VWLkNk0v/gjPb6ggHvHEr5DQXPmKyho0NsOL/b7MpGqXl2DPk+f6Hz6ADFtYVgH7a4CyRj8zbigAAAA==",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 300,
+    "aperture": 8,
+    "shutter": "1/800",
+    "iso": 500,
+    "rawDate": "2026:12:14 12:39:17",
+    "subSec": "65"
+  },
+  "source": {
+    "file": "TUI_B38M_D-AMAN_KBFI_2026-12-14.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 4597017,
+    "originalLongEdge": 5730
+  }
+}
