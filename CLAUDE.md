@@ -252,3 +252,23 @@ Variables and Secrets. Locally, `astro preview` reads it from a `.dev.vars`
 **next to the generated config in `dist/server/`**, not the one in the project
 root; `astro build` wipes `dist/`, so that file has to be put back after every
 build. A missing secret is open in dev and locked in production.
+
+## /trips/fleet counts itself
+
+The Alaska tracker stores the roster and nothing else. What is captured is
+worked out from `registration` on the published photos, so importing a photo of
+a new tail is the whole update. A draft does not count.
+
+`src/data/alaska-fleet.json` is kept by hand from the FAA registry: add a line
+on a delivery, delete one on a sale, move `asOf`. Three traps in that registry:
+
+- Searching by owner misses the leased jets, which are registered to bank
+  trustees, and its paging repeats some rows and drops others. Search by model
+  and state (`MMSResult`), which stops at 50 rows, then look up the gaps by tail.
+- An Alaska-looking tail is not proof. N400AS and N571AS are other people's
+  737s, and N704AL still reads like Alaska's but went back to Boeing in 2024.
+- "Captured, since gone" on the page is also the typo detector. A tail there
+  that Alaska has not sold was misread off the photograph.
+
+Import `src/lib/fleet.ts` only from pages under `/trips`. Anywhere else is
+prerendered, and the target list would ship to the public.

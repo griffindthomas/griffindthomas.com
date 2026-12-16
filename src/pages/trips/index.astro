@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadFleet } from '../../lib/fleet';
 import { STANDING_LOGS, type TripRow } from '../../lib/trips';
 
 /**
@@ -22,6 +23,22 @@ const fromCollection: TripRow[] = entries.map((entry) => ({
 }));
 
 /**
+ * The fleet tracker is a standing log too, but its counts come out of the photo
+ * collection, which has to be awaited, so its row is built here instead of
+ * sitting in STANDING_LOGS with the other three.
+ */
+const fleet = await loadFleet();
+const fleetRow: TripRow = {
+  href: '/trips/fleet',
+  title: 'Alaska fleet',
+  summary: `${fleet.captured} of ${fleet.total} mainline tails captured, ${fleet.left} to get`,
+  date: 'Since 2022',
+  sort: (fleet.newest?.photo.data.shotAt ?? fleet.asOf).slice(0, 7),
+  status: 'Ongoing',
+  where: 'Sea-Tac, mostly',
+};
+
+/**
  * Grouped by status before date: what has not happened yet at the top, then
  * what is still going, then what is finished. Within a group, newest first,
  * the same way every other list on this site runs.
@@ -29,7 +46,7 @@ const fromCollection: TripRow[] = entries.map((entry) => ({
 const GROUPS = ['Planned', 'Ongoing', 'Complete'] as const;
 const rank = (status: TripRow['status']) => GROUPS.indexOf(status);
 
-const rows = [...STANDING_LOGS, ...fromCollection].sort(
+const rows = [...STANDING_LOGS, fleetRow, ...fromCollection].sort(
   (a, b) => rank(a.status) - rank(b.status) || b.sort.localeCompare(a.sort),
 );
 /**
@@ -50,7 +67,7 @@ export const prerender = false;
       <p class="data">Standing logs and one-offs</p>
       <h1 class="font-display mt-5 text-5xl sm:text-7xl">Trips</h1>
       <p class="measure text-graphite mt-6 text-lg leading-relaxed">
-        Three logs that keep growing and a handful of trips that had a start and an end. The
+        Four logs that keep growing and a handful of trips that had a start and an end. The
         drawings are all built from real data rather than sketched: the peaks come out of a
         national elevation model and the routes are snapped to actual roads.
       </p>
