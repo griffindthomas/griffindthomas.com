@@ -1,0 +1,37 @@
+{
+  "aircraft": "Boeing 787-9",
+  "typeCode": "B789",
+  "operator": "Alaska Airlines",
+  "registration": "N785HA",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [
+    "widebody",
+    "airliner"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T09:02:46",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b789-n785ha-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoYABAAPu1kqk2ppaQiMAgBMB2JQBOgBDm4C9Qe9dSVRDAA/sNZ14E4g6N2OkMPtRUOP3/mB1FVs9KePgkMIcPTy/c7FgdLxo5AMwo6WnH9MOBodxseVCTAiTnaLrs/RXTlgDf7AKsUebmq1IlCFcfbdhcAAA==",
+  "exif": {
+    "camera": "Apple iPhone 18 Pro",
+    "lens": "iPhone 18 Pro back triple camera 6.93mm f/1.8",
+    "focalLength": 7,
+    "aperture": 1.8,
+    "shutter": "1/706",
+    "iso": 64,
+    "rawDate": "2026:12:16 09:02:46",
+    "subSec": "458"
+  },
+  "source": {
+    "file": "Alaska-Airlines_B789_N785HA_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 7048530,
+    "originalLongEdge": 7032
+  }
+}
