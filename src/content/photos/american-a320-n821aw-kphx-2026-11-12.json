@@ -16,7 +16,7 @@
   "shotAt": "2026-11-12T13:17:15",
   "timezone": "America/Phoenix",
   "image": "./american-a320-n821aw-kphx-2026-11-12.jpg",
-  "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAXq+iglGMS2ElIyuQAPhXgVK/CS6SNNvLTcEe/j3uBFhgrx9eZc0hPV8pXOWo0s3dG18GZMeFbtTlROsgxpI5cXifleKedPvekmy3yGIX4dQPsZuZjO4D0ui5iPIY3y3xoIBbkjomiSPkA0P8uoGe90Ks3EBcQlkQmUfQ6IneAAA=",
+  "lqip": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZwAAXwsQ2ovDX9i/t7qAAPhfh1gwMkorPbPdZZBv1cwflXF6Dwp6JYpnG4HqRnYsZ5BO//TgNTgdCdC4MrJLJL5QJaMtRYfX48C/beay+33YPmw4Rt3+Z6aZnq5OFvUaGcmEHiqA+g9qPVm/Mttly8aLk6SgEiEAMsZvYzFcAAAA",
   "exif": {
     "camera": "Canon EOS R7",
     "lens": "RF100-400mm F5.6-8 IS USM",
@@ -30,8 +30,8 @@
   "source": {
     "file": "American_A320_N821AW_KPHX_2026-11-12.jpg",
     "width": 2800,
-    "height": 1851,
-    "bytes": 14798121,
-    "originalLongEdge": 6308
+    "height": 1867,
+    "bytes": 18164251,
+    "originalLongEdge": 6255
   }
 }

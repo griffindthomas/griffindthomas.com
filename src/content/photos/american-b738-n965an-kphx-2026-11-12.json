@@ -16,7 +16,7 @@
   "shotAt": "2026-11-12T13:02:41",
   "timezone": "America/Phoenix",
   "image": "./american-b738-n965an-kphx-2026-11-12.jpg",
-  "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQCsBa0BR5PAOMorj2AA+jqyWZOoATrcm0GJvAYB6sudXCVtkT9aP22XUSkkdSXU2D6MdYZbwKgMPuYvgLxVNPakuZfJ0Zr/8kuVxgY7P580y2gKg6dtdlWojkAOeWlP1ZwgNI2W2IkAldz0FwAA",
+  "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwAwCdASoYABAAPu1kqU2ppaOiMAgBMB2JZQCsABtgWIktrMPeAAD7BTFS0DVTSl8OQEqBqOg1cBSA29WHO1YdXotKPzj9QfnyxsXj84HfE9USiVe4l8aLgQoHWlkkhV/+293q+3tiYFNNHjAPx+c9azkVnGGXna3axdIaL9gVjzhuggA=",
   "exif": {
     "camera": "Canon EOS R7",
     "lens": "RF100-400mm F5.6-8 IS USM",
@@ -30,8 +30,8 @@
   "source": {
     "file": "American_B738_N965AN_KPHX_2026-11-12.jpg",
     "width": 2800,
-    "height": 1818,
-    "bytes": 14186955,
-    "originalLongEdge": 6101
+    "height": 1867,
+    "bytes": 18736276,
+    "originalLongEdge": 5943
   }
 }
