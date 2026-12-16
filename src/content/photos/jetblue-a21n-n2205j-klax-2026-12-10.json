@@ -1,16 +1,19 @@
 {
   "aircraft": "Airbus A321neo",
   "typeCode": "A21N",
-  "operator": "Jetblue",
+  "operator": "JetBlue",
   "registration": "N2205J",
   "airport": "KLAX",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Named \"No ComMint\".",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-10T11:44:45",
+  "shotAt": "2026-12-10T10:44:45",
   "timezone": "America/Los_Angeles",
   "image": "./jetblue-a21n-n2205j-klax-2026-12-10.jpg",
   "lqip": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdH8ADMLf09728J+BN43CEBAAAzENm8kv+3+QDqnEmFiGuBssWryrnTM4DwnFjQbCS98Qrl79VWeG4RucOWmktRac0zDLUg1dIIxtz5yex+vZnqbBfOMG8KXJPLEbdNKq7+aF9QBezM6nhlSF7/5V3MddPkFOo27szN06HIgyY/bXSUm/gAAA=",

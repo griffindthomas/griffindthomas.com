@@ -6,11 +6,14 @@
   "airport": "KLAX",
   "location": "",
   "caption": "",
-  "tags": [],
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-10T11:29:16",
+  "shotAt": "2026-12-10T10:29:16",
   "timezone": "America/Los_Angeles",
   "image": "./delta-b739-n856dn-klax-2026-12-10.jpg",
   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JYgCdMoR3ACnGQhJNmPukTe31yAAA/os8C55VEXS1UtPWIx2Fe3d5YdFqT6RoWV+6yLzs7i+QAUFjCn0KEyf3du2WL2r5TecaSr1q6hPkdj44c+Z7xXapgE/ugAAA",
