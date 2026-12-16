@@ -645,6 +645,19 @@
       let REVIEWS = {};
       /** What the server sent for each photo, for the parts the cards do not show as fields. */
       let PHOTO_INFO = new Map();
+
+      /**
+       * Where to fetch a photo, at an address that changes when the picture does.
+       *
+       * The library path never changes, and a browser reuses an image the page
+       * has already drawn even when the server says no-store. So a re-export
+       * that imported perfectly still showed the old picture until a reload.
+       */
+      const imgUrl = (slug) => {
+        const p = PHOTO_INFO.get(slug);
+        const version = `${p?.source?.bytes ?? 0}-${(p?.lqip ?? "").slice(-24)}`;
+        return `/img/${encodeURIComponent(slug)}.jpg?v=${encodeURIComponent(version)}`;
+      };
       /** The largest aeroplane on the board, which every plate is drawn against. */
       let REFERENCE = 1;
       // Replaced by whatever the server says, which is the schema's own list.
@@ -706,7 +719,7 @@
                  a card cannot know on its own whether another one shares a
                  registration with it. -->
             <p class="dupe" data-dupe hidden></p>
-            <img src="/img/${p.slug}.jpg" alt="" loading="lazy" />
+            <img src="${esc(imgUrl(p.slug))}" alt="" loading="lazy" />
             <div class="shot-meta">
               <div>${esc(p.slug)}</div>
               <div>${esc(exif)}</div>
@@ -2279,9 +2292,7 @@
         const s = sheet();
         $("[data-replace-for]", s).textContent = `${slug}  ${file.name}`;
         $("[data-replace-title]", s).textContent = "Replace this image, keep the photo";
-        // Cache-busted: this same URL has already been shown in the card, and
-        // after a replace it will be shown again with different bytes.
-        $("[data-replace-before]", s).src = `/img/${slug}.jpg?v=${Date.now()}`;
+        $("[data-replace-before]", s).src = imgUrl(slug);
         $("[data-replace-after]", s).src = `/api/photo/replace/pending/${body.token}.jpg`;
         $("[data-replace-before-meta]", s).textContent = body.previous.width
           ? `now  ${body.previous.width} x ${body.previous.height}`
@@ -2331,10 +2342,6 @@
         pending = null;
         sheet().hidden = true;
         await load();
-        // The library path never changes, so the browser would happily show
-        // the picture it already has. Ask for it again by a different URL.
-        const img = document.querySelector(`#cards .card[data-slug="${slug}"] img`);
-        if (img) img.src = `/img/${slug}.jpg?v=${Date.now()}`;
         showLog([
           `${slug}: image replaced.`,
           `  ${body.entry.source.width} x ${body.entry.source.height}, from ${body.entry.source.file}`,
@@ -2582,7 +2589,7 @@
         const size = info.source?.width ? `${info.source.width} x ${info.source.height}` : "";
         return `
           <figure class="dupe-tile" data-slug="${esc(slug)}"${hidden ? " data-hidden" : ""}>
-            <img src="/img/${esc(slug)}.jpg" alt="" data-zoom />
+            <img src="${esc(imgUrl(slug))}" alt="" data-zoom />
             <figcaption>
               <label class="hide"><input type="checkbox" data-dupe-hide${hidden ? " checked" : ""} /> ${i + 1} &middot; Hide from site</label>
               <span>${esc([fmtShot(fieldOf(section, "shotAt")), airport, size].filter(Boolean).join(" / "))}</span>
@@ -2761,7 +2768,7 @@
       function openZoom(tile) {
         zoomed = tile;
         const tiles = [...document.querySelectorAll("#dupe-group .dupe-tile")];
-        $("#zoom img").src = `/img/${tile.dataset.slug}.jpg`;
+        $("#zoom img").src = imgUrl(tile.dataset.slug);
         $("[data-zoom-caption]").textContent =
           `${tiles.indexOf(tile) + 1} of ${tiles.length} / ${tile.dataset.slug}` +
           (tile.hasAttribute("data-hidden") ? " / hidden" : "");

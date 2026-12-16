@@ -26,6 +26,14 @@ import sharp from 'sharp';
 import exifr from 'exifr';
 import { pluginStem, seedFromExport, zoneForAirport } from './lightroom.mjs';
 
+/**
+ * sharp keeps the files it has recently read open. From the command line that
+ * ends with the run, but the studio stays up for hours, and on Windows an open
+ * file cannot be written over: a re-export under the same name was refused
+ * until the studio was restarted.
+ */
+sharp.cache(false);
+
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const INBOX = path.join(ROOT, 'photos-inbox');
 export const LIBRARY = path.join(ROOT, 'src', 'content', 'photos');
