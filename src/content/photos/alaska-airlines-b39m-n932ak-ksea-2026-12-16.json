@@ -1,0 +1,38 @@
+{
+  "aircraft": "Boeing 737 MAX 9",
+  "typeCode": "B39M",
+  "operator": "Alaska Airlines",
+  "registration": "N932AK",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "Alaska's West Coast Wonders Livery, pano stitched from 97 photos.",
+  "tags": [
+    "special-livery",
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-16T10:03:54",
+  "timezone": "America/Los_Angeles",
+  "image": "./alaska-airlines-b39m-n932ak-ksea-2026-12-16.jpg",
+  "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoGv/gNu7BZfohDVzeEUgAD+6FAk0ZhIzqaI68FgEIGoxZ/GRgss14yZe4jmShc18zYZ4SqQ2eVcWmN2rX/UF4owtANPRkC3O/VFYtwscp5RRyqcSWsbpzeB9Mpq1Hg1BlwNEAAA",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 100,
+    "aperture": 8,
+    "shutter": "",
+    "iso": null,
+    "rawDate": "2026:12:16 10:03:54",
+    "subSec": ""
+  },
+  "source": {
+    "file": "Alaska-Airlines_B39M_N932AK_KSEA_2026-12-16.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 18117973,
+    "originalLongEdge": 13422
+  }
+}
