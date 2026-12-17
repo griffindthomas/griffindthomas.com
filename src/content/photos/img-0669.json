@@ -12,7 +12,7 @@
   ],
   "featured": false,
   "order": 0,
-  "draft": false,
+  "draft": true,
   "shotAt": "2026-10-10T17:38:34",
   "timezone": "America/Los_Angeles",
   "image": "./img-0669.jpg",
