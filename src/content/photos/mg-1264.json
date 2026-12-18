@@ -11,7 +11,7 @@
     "airshow",
     "fighter"
   ],
-  "featured": true,
+  "featured": false,
   "order": 0,
   "draft": false,
   "shotAt": "2026-08-02T15:34:07",

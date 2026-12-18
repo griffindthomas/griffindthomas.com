@@ -11,7 +11,7 @@
     "airliner",
     "narrowbody"
   ],
-  "featured": false,
+  "featured": true,
   "order": 0,
   "draft": false,
   "shotAt": "2026-12-16T10:03:54",

@@ -11,7 +11,7 @@
     "widebody",
     "test-flight"
   ],
-  "featured": false,
+  "featured": true,
   "order": 0,
   "draft": false,
   "shotAt": "2026-12-11T14:27:55",
