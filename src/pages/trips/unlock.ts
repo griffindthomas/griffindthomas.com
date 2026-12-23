@@ -10,6 +10,9 @@ import {
   GATE_COOKIE,
   GATE_MAX_AGE,
   GATE_PATH,
+  guestMatches,
+  guestSecondsLeft,
+  guestToken,
   issuedToken,
   passphrase,
   passphraseMatches,
@@ -26,19 +29,21 @@ export const POST: APIRoute = async ({ request, cookies, redirect }) => {
   const submitted = String(form.get('passphrase') ?? '');
   const next = safeReturnPath(String(form.get('next') ?? ''));
 
-  if (!(await passphraseMatches(submitted, secret))) {
+  const full = await passphraseMatches(submitted, secret);
+
+  if (!full && !(await guestMatches(submitted))) {
     // Back to the form with a flag, and never with the attempt echoed into the
     // URL: a wrong guess is still somebody's password and does not belong in
     // a browser history or a server log.
     return redirect(`/trips/locked?wrong=1&next=${encodeURIComponent(next)}`, 303);
   }
 
-  cookies.set(GATE_COOKIE, await issuedToken(secret), {
+  cookies.set(GATE_COOKIE, full ? await issuedToken(secret) : await guestToken(secret), {
     path: GATE_PATH,
     httpOnly: true,
     secure: true,
     sameSite: 'lax',
-    maxAge: GATE_MAX_AGE,
+    maxAge: full ? GATE_MAX_AGE : guestSecondsLeft(),
   });
 
   // 303, so the browser follows with a GET and a refresh does not re-post.

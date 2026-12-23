@@ -26,6 +26,20 @@ export const GATE_PATH = '/trips';
 /** Ninety days: long enough that nobody is asked twice on the same laptop. */
 export const GATE_MAX_AGE = 60 * 60 * 24 * 90;
 
+/**
+ * A second passphrase that stops working on its own.
+ *
+ * This one IS in the public repo, so until `until` the section is open to
+ * anyone who looks. That is the trade for not touching the Cloudflare secret,
+ * which goes on working beside it. Past that moment the word is refused and so
+ * is every cookie it handed out, with no deploy needed. To lend it out again,
+ * move the date.
+ */
+const GUEST = { passphrase: 'password', until: Date.parse('2026-12-24T07:00:00Z') };
+
+/** Whole seconds the guest passphrase has left. Zero once it is over. */
+export const guestSecondsLeft = () => Math.max(0, Math.floor((GUEST.until - Date.now()) / 1000));
+
 /** The two routes the gate has to let past, or there is no way to unlock it. */
 export const GATE_OPEN_PATHS = new Set(['/trips/locked', '/trips/unlock']);
 
@@ -58,7 +72,16 @@ const digest = async (value: string) =>
   base64url(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
 
 /** What a correct passphrase is worth: the value the cookie has to carry. */
-export async function issuedToken(secret: string) {
+export const issuedToken = (secret: string) => sign(secret, 'trips-gate-v1');
+
+/**
+ * The guest's version. Signed with the real secret, because anything built from
+ * the guest word alone could be worked out from this file. The end date is in
+ * it, so a cookie from one loan is no use in the next.
+ */
+export const guestToken = (secret: string) => sign(secret, `trips-guest-v1:${GUEST.until}`);
+
+async function sign(secret: string, message: string) {
   const key = await crypto.subtle.importKey(
     'raw',
     encoder.encode(secret),
@@ -66,16 +89,23 @@ export async function issuedToken(secret: string) {
     false,
     ['sign'],
   );
-  return base64url(await crypto.subtle.sign('HMAC', key, encoder.encode('trips-gate-v1')));
+  return base64url(await crypto.subtle.sign('HMAC', key, encoder.encode(message)));
 }
 
 export async function passphraseMatches(submitted: string, secret: string) {
   return constantTimeEqual(await digest(submitted), await digest(secret));
 }
 
+export async function guestMatches(submitted: string) {
+  return guestSecondsLeft() > 0 && (await passphraseMatches(submitted, GUEST.passphrase));
+}
+
 export async function cookieIsValid(cookieValue: string | undefined, secret: string) {
   if (!cookieValue) return false;
-  return constantTimeEqual(cookieValue, await issuedToken(secret));
+  if (constantTimeEqual(cookieValue, await issuedToken(secret))) return true;
+  // Checked here and not left to the cookie's own expiry, which is only a
+  // request to the browser.
+  return guestSecondsLeft() > 0 && constantTimeEqual(cookieValue, await guestToken(secret));
 }
 
 /**
