@@ -248,7 +248,8 @@ export interface TripRow {
  * and a table rather than prose, so their index rows have to be written
  * somewhere. Here, next to the data they summarise, and with the sort key
  * taken from the most recent entry rather than typed: a log that has not been
- * added to in a year should sink down the ledger on its own.
+ * added to in a year should sink down the ledger on its own. States is the
+ * exception, because it is finished.
  */
 export const STANDING_LOGS: TripRow[] = [
   {
@@ -272,12 +273,11 @@ export const STANDING_LOGS: TripRow[] = [
   {
     href: '/trips/states',
     title: 'States',
-    summary: `${stateStats.visited} of ${stateStats.total}, and the missing one is the point`,
-    date: 'Since 2022',
-    // Kept level with the newest of the other two: a state gets added by
-    // whatever trip happened last, not on a schedule of its own.
-    sort: [HIKES[0].sort.slice(0, 7), DRIVES[0].sort].sort().at(-1) as string,
-    status: 'Ongoing',
-    where: 'Everywhere except Alaska',
+    summary: `${stateStats.visited} of ${stateStats.total}, and Alaska was the last one`,
+    date: '2022 to 2026',
+    // Typed, unlike the other two, because nothing more can be added to it.
+    sort: '2026-12',
+    status: 'Complete',
+    where: 'Everywhere',
   },
 ];

@@ -5,8 +5,7 @@ import { stateStats } from '../../lib/trips';
 
 const readout = [
   { label: 'States', value: `${stateStats.visited} of ${stateStats.total}` },
-  { label: 'Left', value: String(stateStats.total - stateStats.visited) },
-  { label: 'Which one', value: 'Alaska' },
+  { label: 'Last one', value: 'Alaska' },
 ];
 /**
  * Rendered by the Worker, not prerendered, so the gate in src/middleware.ts
@@ -18,7 +17,7 @@ export const prerender = false;
 
 <BaseLayout
   title="States"
-  description="49 of 50 states. The missing one is Alaska."
+  description="All 50 states. The last one was Alaska."
   noindex
 >
   <div class="mx-auto max-w-[88rem]">
@@ -31,12 +30,12 @@ export const prerender = false;
       <h1 class="font-display mt-5 text-5xl sm:text-7xl">States</h1>
       <p class="measure text-graphite mt-6 text-lg leading-relaxed">
         Most of these came from driving across the country rather than from flying anywhere.
-        The one that is still an outline is the one you cannot get to on I-90.
+        The last one filled in is the one you cannot get to on I-90.
       </p>
     </header>
 
     <dl
-      class="border-rule mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t pt-6 sm:grid-cols-3"
+      class="border-rule mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t pt-6"
     >
       {
         readout.map((r) => (
