@@ -1,0 +1,34 @@
+{
+  "aircraft": "Boeing 737-800",
+  "typeCode": "B738",
+  "operator": "Delta",
+  "registration": "N3768",
+  "airport": "KSEA",
+  "location": "",
+  "caption": "",
+  "tags": [],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-21T10:37:29",
+  "timezone": "America/Los_Angeles",
+  "image": "./delta-b738-n3768-ksea-2026-12-21.jpg",
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAASex5HStzE+QAAO3h1nQKgT8kFmVKszNyFW77KRfTAl3C7LyREy43Pu9T5rYscJY1/Bv8L6hDyJXog5r7EAybrJOliyBjqA7GYWEERWAAAAA=",
+  "exif": {
+    "camera": "Canon EOS R7",
+    "lens": "RF100-400mm F5.6-8 IS USM",
+    "focalLength": 400,
+    "aperture": 8,
+    "shutter": "1/1250",
+    "iso": 2000,
+    "rawDate": "2026:12:21 10:37:29",
+    "subSec": "75"
+  },
+  "source": {
+    "file": "Delta_B738_N3768_KSEA_2026-12-21.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 3522350,
+    "originalLongEdge": 4284
+  }
+}

@@ -41,6 +41,13 @@
       "alaska-b739-n224ak-ksea-2026-11-28"
     ]
   },
+  "N237AK": {
+    "checked": "2026-12-25",
+    "photos": [
+      "alaska-airlines-b739-n237ak-ksea-2026-12-16",
+      "alaska-airlines-b739-n237ak-ksea-2026-12-21"
+    ]
+  },
   "N266AK": {
     "checked": "2026-12-16",
     "photos": [
@@ -133,9 +140,11 @@
     ]
   },
   "N558AS": {
-    "checked": "2026-12-16",
+    "checked": "2026-12-25",
     "photos": [
       "alaska-airlines-b738-n558as-ksea-2026-12-16",
+      "alaska-airlines-b738-n558as-ksea-2026-12-21",
+      "alaska-airlines-b738-n558as-ksea-2026-12-21-2",
       "alaska-b738-n558as-ksea-2026-11-28"
     ]
   },
@@ -180,6 +189,13 @@
     "photos": [
       "alaska-b39m-n273ak-ksea-2026-11-28",
       "img-0656"
+    ]
+  },
+  "N983AK": {
+    "checked": "2026-12-25",
+    "photos": [
+      "alaska-airlines-b39m-n983ak-ksea-2026-12-21",
+      "img-5525"
     ]
   },
   "TCLLH": {
