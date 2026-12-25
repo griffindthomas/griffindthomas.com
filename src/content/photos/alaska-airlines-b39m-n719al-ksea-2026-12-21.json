@@ -5,12 +5,15 @@
   "registration": "N719AL",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Alaska 380, off to Orlando.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:39:27",
+  "shotAt": "2026-12-21T11:39:27",
   "timezone": "America/Los_Angeles",
   "image": "./alaska-airlines-b39m-n719al-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYABAAPu1mqk2ppaQiMAgBMB2JZwDE2B6Ck2/76FySk6YAAP6M6RbYe9cCCEX10WRvhDkFAI4t+wDYYyB3k6lvOYWnVTeL95OFdG/Aq6mMegAA",

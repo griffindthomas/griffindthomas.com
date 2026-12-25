@@ -5,12 +5,15 @@
   "registration": "N237AK",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Alaska 9805, in from Boston.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": true,
-  "shotAt": "2026-12-21T11:01:56",
+  "shotAt": "2026-12-21T12:01:56",
   "timezone": "America/Los_Angeles",
   "image": "./alaska-airlines-b739-n237ak-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JYwCw7CHiF4ShqOfW0AAA/otM+OrmpPkqnq+ZoySjdlMHaZauoc654f4JpokQfFvcq1GCjfWO84/KNfww+mxOfpijUoVQAAA=",

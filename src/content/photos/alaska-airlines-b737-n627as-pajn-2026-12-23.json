@@ -1,0 +1,38 @@
+{
+  "aircraft": "Boeing 737-700",
+  "typeCode": "B737",
+  "operator": "Alaska Airlines",
+  "registration": "N627AS",
+  "airport": "PAJN",
+  "location": "",
+  "caption": "Alaska 7006, the freighter from Seattle to Anchorage by way of Petersburg and Juneau.",
+  "tags": [
+    "cargo",
+    "airliner",
+    "narrowbody"
+  ],
+  "featured": false,
+  "order": 0,
+  "draft": false,
+  "shotAt": "2026-12-23T11:51:30",
+  "timezone": "America/Anchorage",
+  "image": "./alaska-airlines-b737-n627as-pajn-2026-12-23.jpg",
+  "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZwDLLBuLEmuQoVxJDAAA/plAV00GqcfjjlR/LJbfnbciKygFGD9kI4GOS4mGk/9dupzcE0eDqcDryQlfY6wn+zgS8GoO6ECyKR+R173HlTTgHTvTjIAA",
+  "exif": {
+    "camera": "Apple iPhone 18 Pro",
+    "lens": "iPhone 18 Pro back triple camera 16.891mm f/2.8",
+    "focalLength": null,
+    "aperture": 2.8,
+    "shutter": "1/122",
+    "iso": 40,
+    "rawDate": "2026:12:23 11:51:30",
+    "subSec": ""
+  },
+  "source": {
+    "file": "Alaska-Airlines_B737_N627AS_PAJN_2026-12-23.jpg",
+    "width": 2800,
+    "height": 1867,
+    "bytes": 12406845,
+    "originalLongEdge": 10608
+  }
+}

@@ -1,16 +1,19 @@
 {
   "aircraft": "Embraer E175",
   "typeCode": "E75S",
-  "operator": "Delta",
+  "operator": "Delta (Skywest)",
   "registration": "N607CZ",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Delta 3952, taxiing out for Medford.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T11:03:48",
+  "shotAt": "2026-12-21T12:03:48",
   "timezone": "America/Los_Angeles",
   "image": "./delta-e75s-n607cz-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADQAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQDKAB6FyWeSp6PUiSAA/pCW8jDHowEtxXQ2QDdwqimYJU6TYKLajz4tz9ODwxkaaGetLiEVSFg8OmBqoXLenpuExVmsKH6Ss9tN+Rh54hsW1m/vRUlDUkXgXhcGca9rJZ8VmDqqtmP+XNwNLbh63tI+XGAA",

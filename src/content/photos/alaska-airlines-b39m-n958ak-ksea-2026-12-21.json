@@ -5,12 +5,15 @@
   "registration": "N958AK",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Alaska 1371, lifting off for Palm Springs.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:40:39",
+  "shotAt": "2026-12-21T11:40:39",
   "timezone": "America/Los_Angeles",
   "image": "./alaska-airlines-b39m-n958ak-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoYABAAPu1kqk4ppaQiMAgBMB2JZQCdABa/oINR+3ATkKGgAAD3BGEBXUYRjgvHO9qYABgH3gJzv1k0n2u9gOsJc+Yd4JgCuy4DZhRE7ONIVEGc9OoAAA==",

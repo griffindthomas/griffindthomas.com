@@ -5,12 +5,15 @@
   "registration": "N362CM",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "ABX Air 414, off to Cincinnati.",
+  "tags": [
+    "cargo",
+    "widebody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:41:49",
+  "shotAt": "2026-12-21T11:41:49",
   "timezone": "America/Los_Angeles",
   "image": "./abx-air-b763-n362cm-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZwCw7BuUwNh17lA1yFITgAD8eDxnqpuZz/WaZCB/4zvVlS/HXkLqXxmGvpPHghcl9Gp+A7OABILnK927McbmWQiaUaM7pUviSfRr71zQeAAA",

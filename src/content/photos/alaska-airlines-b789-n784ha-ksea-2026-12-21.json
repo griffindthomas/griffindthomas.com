@@ -5,12 +5,15 @@
   "registration": "N784HA",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Alaska 120, in from Seoul.",
+  "tags": [
+    "widebody",
+    "airliner"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T11:13:33",
+  "shotAt": "2026-12-21T12:13:33",
   "timezone": "America/Los_Angeles",
   "image": "./alaska-airlines-b789-n784ha-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQCdACHcvnHBs0fl8l0AAP7DHHBt3nt+A4eYv2GfcK7Ono1IRQjiOTbLBYEncaxxwJybsO27KbRSLYFj+JekF6U6SxxCKUwHyODAcAlBIQISpfwxAAAA",

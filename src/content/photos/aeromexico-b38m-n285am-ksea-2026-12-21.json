@@ -5,12 +5,15 @@
   "registration": "N285AM",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "AeroMexico 492, in from Guadalajara.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T11:06:26",
+  "shotAt": "2026-12-21T12:06:26",
   "timezone": "America/Los_Angeles",
   "image": "./aeromexico-b38m-n285am-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoYABAAPu1kqU2ppaOiMAgBMB2JYwCdACHc7UCP4NlWamAAAP3LM/W6/VHtGi+S8LG9mG1m/1sX3aXGYJFqICr00fiMM/HuI4pbde2TLeu5zMTSgCcyOcnaOm+AAA==",

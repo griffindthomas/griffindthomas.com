@@ -54,5 +54,13 @@
     "city": "Los Angeles, California",
     "lat": 33.9425,
     "lon": -118.408
+  },
+  "PAJN": {
+    "icao": "PAJN",
+    "iata": "JNU",
+    "name": "Juneau International Airport",
+    "city": "Juneau, Alaska",
+    "lat": 58.3549,
+    "lon": -134.5744
   }
 }

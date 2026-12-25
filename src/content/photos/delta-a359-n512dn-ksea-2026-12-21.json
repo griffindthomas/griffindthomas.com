@@ -5,12 +5,15 @@
   "registration": "N512DN",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Delta 196, in from Seoul and still taxiing 40 minutes after landing.",
+  "tags": [
+    "airliner",
+    "widebody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:44:07",
+  "shotAt": "2026-12-21T11:44:07",
   "timezone": "America/Los_Angeles",
   "image": "./delta-a359-n512dn-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAAP6YYx1KvaOa7BAAA/nc02UkdLAFmI04a4EKvO+8Cu+zlsuEOzwFs8Ywm837HthdmDR3tAXtnqtpe2qI4FlS4B+3IMpmMb+BHmVrddTkjNOuqtdcSAAA=",

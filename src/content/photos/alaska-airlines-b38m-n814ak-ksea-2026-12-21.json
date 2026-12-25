@@ -5,12 +5,15 @@
   "registration": "N814AK",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Alaska 1395, off to Los Angeles.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:21:34",
+  "shotAt": "2026-12-21T11:21:34",
   "timezone": "America/Los_Angeles",
   "image": "./alaska-airlines-b38m-n814ak-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoYABAAPu1oqk6ppiQiMAgBMB2JZQCdMoACGu4Vmd8kAAD267m6PwE8WglqJ8YwVQAB080/cJ77HDNK81AHbHtC+n4V1nQJilzeres7Ix3g6AAA",

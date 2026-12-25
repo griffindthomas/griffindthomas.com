@@ -5,12 +5,15 @@
   "registration": "N977UY",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "American 767, in from Dallas/Fort Worth.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T11:00:14",
+  "shotAt": "2026-12-21T12:00:14",
   "timezone": "America/Los_Angeles",
   "image": "./american-airlines-a321-n977uy-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYABAAPu1iqk4ppaQiMAgBMB2JZQCdACHdIuU7toWBC0AA/lFV7T/XKisFCduPiAgkMo+dtMfK7PCdWMu+plg3nzD6jnurz0+VWbupM88ENLiGTHozHsswAAA=",

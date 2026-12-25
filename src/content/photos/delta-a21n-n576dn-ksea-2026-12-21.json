@@ -5,12 +5,15 @@
   "registration": "N576DN",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Delta 1090, in from Tampa.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:58:39",
+  "shotAt": "2026-12-21T11:58:39",
   "timezone": "America/Los_Angeles",
   "image": "./delta-a21n-n576dn-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAAW7T8XzStQ0zyoAD+w4H0zHP7Hdg/0nHR37MZC1AMUDcW8SxoonEXCDxNz3D1jkfKLf8TarLFhRfM8rHnZOO7/8t4V44AAA==",

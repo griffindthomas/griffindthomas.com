@@ -5,12 +5,15 @@
   "registration": "N983AK",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Alaska 378, off to Baltimore.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:18:33",
+  "shotAt": "2026-12-21T11:18:33",
   "timezone": "America/Los_Angeles",
   "image": "./alaska-airlines-b39m-n983ak-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoYABAAPu1krU2ppaSiMAgBMB2JZwAAW+9v2e6nSfrEguAA/FHcX1gPvajCjZOuSVATB540ryM3LTNg4vJKkodW0GlT4y2vKtUhUm954AA=",

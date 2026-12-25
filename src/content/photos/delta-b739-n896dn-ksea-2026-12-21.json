@@ -5,12 +5,15 @@
   "registration": "N896DN",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Delta 889, in from Minneapolis.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T11:02:57",
+  "shotAt": "2026-12-21T12:02:57",
   "timezone": "America/Los_Angeles",
   "image": "./delta-b739-n896dn-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBACdASoYABAAPu1iqk4ppaQiMAgBMB2JYwCdAB6V/2Od9ustbf2JCWAA/o8RSHb5Cg70srXWvCpgqNYzWt+0qS6Uxy3Nhg4MWF+aJuyrkuTCIQ5sLTnekL5DpQbTnqv9FZdR3/NagOCE+AuAAA==",

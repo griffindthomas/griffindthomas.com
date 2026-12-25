@@ -5,12 +5,15 @@
   "registration": "N526AS",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Alaska 92, off to Las Vegas.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:22:41",
+  "shotAt": "2026-12-21T11:22:41",
   "timezone": "America/Los_Angeles",
   "image": "./alaska-airlines-b738-n526as-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoYABAAPu1oqk6ppiQiMAgBMB2JZQCdMoABeE0tvimZiAD3BBteUO9pUu8uwMlvpT8j9u/O4fVPJDOBY9IYfDGBEcFraCzcsUx41wRv8xzlqma6EAA=",

@@ -5,12 +5,15 @@
   "registration": "N282SY",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Delta 3818, off to Portland.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:25:09",
+  "shotAt": "2026-12-21T11:25:09",
   "timezone": "America/Los_Angeles",
   "image": "./delta-e75l-n282sy-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoYABAAPu1Ct1apoqakGAEwHYlnAABc5+Hb1FSmDAoQ7uMAAPxE6OjcG1QyaEImq0fanlRT4S8DCH83AbuoTcTJZqhbrDB8VoQsQJxQC/bz+MXA4NhtjPV1IarpCAAA",

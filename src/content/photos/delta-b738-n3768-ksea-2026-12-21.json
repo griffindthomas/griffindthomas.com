@@ -5,12 +5,15 @@
   "registration": "N3768",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Delta 1914, taxiing out for Los Cabos.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:37:29",
+  "shotAt": "2026-12-21T11:37:29",
   "timezone": "America/Los_Angeles",
   "image": "./delta-b738-n3768-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JaQAASex5HStzE+QAAO3h1nQKgT8kFmVKszNyFW77KRfTAl3C7LyREy43Pu9T5rYscJY1/Bv8L6hDyJXog5r7EAybrJOliyBjqA7GYWEERWAAAAA=",

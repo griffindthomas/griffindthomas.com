@@ -5,12 +5,15 @@
   "registration": "N558AS",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Alaska 449, off to Phoenix.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": true,
-  "shotAt": "2026-12-21T10:27:32",
+  "shotAt": "2026-12-21T11:27:32",
   "timezone": "America/Los_Angeles",
   "image": "./alaska-airlines-b738-n558as-ksea-2026-12-21-2.jpg",
   "lqip": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZwAAW9p1yAQyd3/O2tgAAP5Q+C9x4At4AVLvDSr2H4a4T9yM7nRGUmBoDcxihdMcBhWHK5Sn2cOZ3t4+z4q10gjkLdO0lIbO7YJ+XhkIwFOnsbZ8usgA",

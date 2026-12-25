@@ -5,12 +5,15 @@
   "registration": "N435AS",
   "airport": "KSEA",
   "location": "",
-  "caption": "",
-  "tags": [],
+  "caption": "Alaska 528, off to San Francisco.",
+  "tags": [
+    "airliner",
+    "narrowbody"
+  ],
   "featured": false,
   "order": 0,
   "draft": false,
-  "shotAt": "2026-12-21T10:15:47",
+  "shotAt": "2026-12-21T11:15:47",
   "timezone": "America/Los_Angeles",
   "image": "./alaska-airlines-b739-n435as-ksea-2026-12-21.jpg",
   "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACQAwCdASoYABAAPu1qrU8ppiQiMAgBMB2JYwCw7A+Q9vPscbkAAGCrhuib5xVNl7li99Qk+1NUIDoiC8dzsVio3xx7x8e2IyayYa8NCRZf0VW4AAA=",
